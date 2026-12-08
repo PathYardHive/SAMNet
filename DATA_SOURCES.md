@@ -1,6 +1,6 @@
 # Third-party data sources
 
-The benchmark uses eight public 10x Genomics Xenium sections and one MERFISH sample. Provider identities and source records were checked on **4 December 2026**. The analysis versions below come from the original local `experiment.xenium` files, not the latest software documentation. Provider pages sometimes display only the first three version components. Table S14 in the supplementary material contains the same provenance.
+The benchmark uses eight public 10x Genomics Xenium sections and one MERFISH sample. Provider identities and source records were checked on **4 December 2026**. The analysis versions below come from the original local `experiment.xenium` files, not the latest software documentation. Provider pages sometimes display only the first three version components. Table S13 in the supplementary material contains the same provenance.
 
 | Code identifier | Paper name | Exact provider identifier | Original analysis version / accession | Raw cells | Analysed cells | Provider record |
 | --- | --- | --- | --- | ---: | ---: | --- |

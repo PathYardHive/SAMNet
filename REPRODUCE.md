@@ -4,7 +4,7 @@ Run commands from the repository root in Linux/WSL. The repository supplies code
 
 ## Environment and inputs
 
-Table S13 runs used Python 3.10 and CPU. Figure S11 used an RTX 3090 with PyTorch/DGL 2.1.0+cu118. `requirements.txt` lists the project dependencies.
+The MoNet and GATv2 runs for Table 1 used Python 3.10 and CPU. Figure S11 used an RTX 3090 with PyTorch/DGL 2.1.0+cu118. `requirements.txt` lists the project dependencies.
 
 For a new CUDA 11.8 environment, the supplied setup recipe is:
 
@@ -24,9 +24,9 @@ Download the exact original releases in [DATA_SOURCES.md](DATA_SOURCES.md), foll
 python scripts/verify_release.py --json /tmp/samnet_local_release_audit.json
 ```
 
-This standard-library command checks nine annotation ID cohorts, 27 grid/model-pair configurations (135 paired folds), nine K configurations (45 folds), and 90 graph baseline fold scores for Table S13. It recomputes means, population SDs and paired gains from the saved fold metrics. With `--json` it writes a separate report.
+This standard-library command checks nine annotation ID cohorts, 27 grid/model-pair configurations (135 paired folds), nine K configurations (45 folds), and the 90 MoNet and GATv2 fold scores supporting Table 1. It recomputes means, population SDs and paired gains from the saved fold metrics. With `--json` it writes a separate report.
 
-## Model comparisons (Table 1 and Table S13)
+## Model comparisons (Table 1)
 
 ```bash
 python samnet/main.py 42 0,0 main
@@ -38,7 +38,7 @@ The default full-model mode is `samnet`; archived runs use the legacy `sgmp_G` i
 
 The transductive protocol uses `grid_n=8`, seed 42 and K=8. It floors coordinate-derived block indices without clipping, shuffles the occupied encoded block IDs and uses `numpy.array_split` to assign five test groups. Boundary indices can produce additional encoded blocks; do not assume exactly 64 occupied blocks or fixed 13/13/13/13/12 group sizes. For fold f, remaining block IDs are shuffled with seed 42+f and `int(0.8/0.9 * n_remaining)` assigned to training, the rest to validation. Test labels are excluded from loss, while the graph and unlabelled node features remain available throughout training.
 
-Current SAMNet and expression-only baseline core scores are in `results/robustness/<dataset>/main/`. The Table S13 summary and corresponding per-fold scores are in `results/table_s13_summary.csv` and `results/table_s13_fold_metrics.csv`. Some historical summaries under `results/stat_5fold_out/` use different prediction versions from the current Table 1. The Alzheimer's brain historical boundary gap remains unresolved (Table 2B), with net correction reported as NA.
+Current SAMNet and expression-only baseline core scores are in `results/robustness/<dataset>/main/`. The Table 1 MoNet and GATv2 summary and per-fold scores are in `results/monet_gatv2_summary.csv` and `results/monet_gatv2_fold_metrics.csv`. Some historical summaries under `results/stat_5fold_out/` use different prediction versions from the current Table 1. See the [paper results index](results/README.md) for the scope of the historical boundary exports and their relationship to Table S14.
 
 ## Grid placement sensitivity (Table S10)
 

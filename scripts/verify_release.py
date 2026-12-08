@@ -19,7 +19,7 @@ def folds(path):
 
 
 def verify_graph_baselines():
-    with (ROOT / 'results/table_s13_fold_metrics.csv').open(newline='') as file:
+    with (ROOT / 'results/monet_gatv2_fold_metrics.csv').open(newline='') as file:
         rows = list(csv.DictReader(file))
     scores = {
         (row['dataset'], row['model'], row['metric'], int(row['fold'])): row
@@ -33,7 +33,7 @@ def verify_graph_baselines():
     }
     assert len(rows) == len(scores) and scores.keys() == expected
 
-    with (ROOT / 'results/table_s13_summary.csv').open(newline='') as file:
+    with (ROOT / 'results/monet_gatv2_summary.csv').open(newline='') as file:
         summaries = list(csv.DictReader(file))
     comparisons = {(row['dataset'], row['model']) for row in summaries}
     assert len(summaries) == len(comparisons)
@@ -101,9 +101,9 @@ def main():
             assert abs(statistics.fmean(vals)-float(row[m+'_mean']))<=.000051
             assert abs(statistics.pstdev(vals)-float(row[m+'_std']))<=.000051
     graph_baseline_folds = verify_graph_baselines()
-    report=dict(local_material_checks_passed=True,annotation_cohorts=cohorts,grid_configurations_verified=27,paired_robustness_folds=135,K_configurations_verified=9,K_folds_verified=45,table_s13_graph_baseline_folds_verified=graph_baseline_folds,main_grid_scores=main_scores,grid_effects=paired,public_release_verified=False,fresh_full_benchmark_retraining_performed=False,notes=['All checks above are local. Anonymously accessible repository and archive must be verified separately.','Core SAMNet/Baseline main-grid metrics are canonical; do not substitute legacy stat_5fold_out summary means without matching prediction versions.','Original raw matrices, historical checkpoints and complete per-method prediction versions are needed to reproduce every paper comparison from scratch.'])
+    report=dict(local_material_checks_passed=True,annotation_cohorts=cohorts,grid_configurations_verified=27,paired_robustness_folds=135,K_configurations_verified=9,K_folds_verified=45,table_1_monet_gatv2_folds_verified=graph_baseline_folds,main_grid_scores=main_scores,grid_effects=paired,public_release_verified=False,fresh_full_benchmark_retraining_performed=False,notes=['All checks above are local. Anonymously accessible repository and archive must be verified separately.','Core SAMNet/Baseline main-grid metrics are canonical; do not substitute legacy stat_5fold_out summary means without matching prediction versions.','Original raw matrices, historical checkpoints and complete per-method prediction versions are needed to reproduce every paper comparison from scratch.'])
     if args.json:
         args.json.parent.mkdir(parents=True,exist_ok=True);args.json.write_text(json.dumps(report,indent=2),encoding='utf-8')
-    print(f'Local source checks passed: 9 annotation cohorts; 135 paired robustness folds; 45 K-sensitivity folds; {graph_baseline_folds} Table S13 baseline folds.')
+    print(f'Local source checks passed: 9 annotation cohorts; 135 paired robustness folds; 45 K-sensitivity folds; {graph_baseline_folds} MoNet and GATv2 folds for Table 1.')
     print('Public release verification: pending. This command does not train models or modify result files.')
 if __name__=='__main__':main()

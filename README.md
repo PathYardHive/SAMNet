@@ -96,7 +96,7 @@ pip install -r requirements.txt
 
 ## Data Preparation
 
-Experiments cover **9 tissue sections (8 Xenium + 1 MERFISH)**: breast (Rep1 and Sample 2), lung, brain (Alzheimer's disease), brain (glioblastoma), kidney, pancreas, skin and MERFISH lung cancer. All nine are included in the 5-fold evaluation and in the grid-offset robustness experiments; component ablations and historical boundary analyses cover the seven Xenium sections other than Skin. See Table S14 and DATA_SOURCES.md for original releases.
+Experiments cover **9 tissue sections (8 Xenium + 1 MERFISH)**: breast (Rep1 and Sample 2), lung, brain (Alzheimer's disease), brain (glioblastoma), kidney, pancreas, skin and MERFISH lung cancer. All nine are included in the 5-fold evaluation and in the grid-offset robustness experiments; component ablations and historical boundary analyses cover the seven Xenium sections other than Skin. See Table S13 and [DATA_SOURCES.md](DATA_SOURCES.md) for the dataset releases and input versions.
 
 1. **10x Genomics Xenium**: place each dataset's `outs/` directory (containing `cells.csv.gz` and `cell_feature_matrix.h5`) under `data/<dataset_name>/outs/`
 2. **MERFISH (GEO: GSE299886)**: download `GSE299886_RAW.tar` into `data/`

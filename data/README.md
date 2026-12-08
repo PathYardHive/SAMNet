@@ -1,6 +1,6 @@
 # Data preparation
 
-Download the eight original Xenium releases and the one MERFISH sample identified in [DATA_SOURCES.md](../DATA_SOURCES.md). The manifest lists provider links, original analysis versions and retained cell counts. Table S14 provides the same lookup in the manuscript supplement. Obtain the raw expression matrices and original cell metadata files from the providers.
+Download the eight original Xenium releases and the one MERFISH sample identified in [DATA_SOURCES.md](../DATA_SOURCES.md). The manifest lists provider links, original analysis versions and retained cell counts. Table S13 provides the same lookup in the manuscript supplement. Obtain the raw expression matrices and original cell metadata files from the providers.
 
 ```text
 data/
