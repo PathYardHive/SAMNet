@@ -23,9 +23,9 @@ CKPT_ROOT = Path("./samnet/results/MERFISH_Lung/")
 # root of the per-fold scDeepSort outputs (where its run_5fold.py writes)
 SCDEEP_ROOT = Path("./kfold_run/MERFISH_Lung/")
 
-OUT_SUMMARY = Path(f"./Per_F1_analysis/{TISSUE}_r3_foldwise_summary.csv")
-OUT_PERCLASS = Path(f"./Per_F1_analysis/{TISSUE}_r3_per_class_f1.csv")
-OUT_SPEARMAN = Path(f"./Per_F1_analysis/{TISSUE}_r3_spearman_result.csv")
+OUT_SUMMARY = Path(f"./Per_F1_analysis/{TISSUE}_foldwise_summary.csv")
+OUT_PERCLASS = Path(f"./Per_F1_analysis/{TISSUE}_per_class_f1.csv")
+OUT_SPEARMAN = Path(f"./Per_F1_analysis/{TISSUE}_spearman_result.csv")
 DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
 # =========================================================
 
@@ -132,5 +132,5 @@ rho, pval = spearmanr(cls_mean["mean_count"], cls_mean["mean_deltaF1"])
 spear_df = pd.DataFrame([{"dataset": TISSUE, "spearman_rho": rho, "p_value": pval}])
 spear_df.to_csv(OUT_SPEARMAN, index=False)
 
-print(f"\n{TISSUE} R3 analysis finished!")
+print(f"\n{TISSUE} per-class F1 analysis finished.")
 print(f"Spearman correlation: rho = {rho:.4f}, p‑value = {pval:.4e}")

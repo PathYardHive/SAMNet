@@ -14,7 +14,7 @@ conda activate samnet_repro
 python -c "import torch, dgl; print(torch.__version__, dgl.__version__, torch.cuda.is_available())"
 ```
 
-Use a new environment name: the installer reinstalls packages in an existing environment of that name. This recipe was inspected during P3, not executed as a fresh environment acceptance test.
+Use a new environment name because the installer reinstalls packages in an existing environment of that name. The recipe has been reviewed. A fresh environment installation has yet to be verified.
 
 Download the exact original releases in [DATA_SOURCES.md](DATA_SOURCES.md), following [data/README.md](data/README.md). The nine compressed annotation CSVs are included. Raw matrices, historical split `.npz` anchors and matching checkpoints/predictions must be obtained separately or regenerated. A permanent archive containing all those historical versions has not been verified.
 

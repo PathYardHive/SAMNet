@@ -1,4 +1,4 @@
-"""Controlled M-03 baselines using official DGL convolution operators.
+"""MoNet and GATv2 baselines using DGL convolution operators.
 
 MoNet receives the existing (dx, dy, distance) pseudo-coordinates, unchanged.
 Standard GATv2 receives expression features and the same spatial graph only.

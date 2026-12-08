@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-R3: per-class F1 comparison + Spearman correlation plots (journal palette, SVG/PDF/PNG vector output)
+Per-class F1 and Spearman correlation plots for SAMNet and scDeepSort.
 palette: Okabe-Ito, colour-blind friendly
   SAMNet     -> #0072B2 (blue)
   scDeepSort -> #D55E00 (orange)
-usage: place this script next to the nine *_r3_*.csv files and run `python r3_plot.py`
+Run from the repository root with `python analysis/scDeepSort_outperformance_analysis_plot.py`.
 """
 import numpy as np
 import pandas as pd
@@ -45,8 +45,8 @@ DATASET_LABEL = {
 
 
 def load(ds):
-    per = pd.read_csv(f"./Per_F1_analysis/{ds}_r3_per_class_f1.csv")
-    spear = pd.read_csv(f"./Per_F1_analysis/{ds}_r3_spearman_result.csv")
+    per = pd.read_csv(f"./Per_F1_analysis/{ds}_per_class_f1.csv")
+    spear = pd.read_csv(f"./Per_F1_analysis/{ds}_spearman_result.csv")
     return per, spear
 
 
@@ -182,13 +182,13 @@ def fig_spearman_combined():
     axes[0].set_ylabel("ΔF1 (scDeepSort − SAMNet)")
     fig.tight_layout()
     for ext in ["pdf", "svg", "png"]:
-        fig.savefig(f"R3_spearman_combined.{ext}", bbox_inches="tight")
+        fig.savefig(f"spearman_combined.{ext}", bbox_inches="tight")
     plt.close(fig)
-    print(f"  saved R3_spearman_combined.{ext}")
+    print(f"  saved spearman_combined.{ext}")
 
 
 if __name__ == "__main__":
-    print("[R3 plot] generating per-class F1 comparison + Spearman correlation figures ...")
+    print("Generating per-class F1 and Spearman correlation figures ...")
     for ds in DATASETS:
         print(f"- {ds}")
         fig_per_class(ds)
