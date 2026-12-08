@@ -1,0 +1,18 @@
+# SAMNet dependencies
+# NOTE: DGL is intentionally not listed here; install the CPU/CUDA build that matches
+#       your platform following the official docs (https://www.dgl.ai)
+#   CPU: pip install dgl
+#   GPU: install the wheel matching your CUDA version
+
+torch>=2.0
+scanpy>=1.9
+anndata
+scikit-learn
+scipy
+statsmodels
+pandas
+numpy
+matplotlib
+seaborn
+psutil
+h5py

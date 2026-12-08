@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "SAMNet: Spatial Geometry-aware Message Passing for Cell Type Annotation in Single-cell Spatial Transcriptomics"
+authors:
+  - given-names: Yuhe
+    family-names: Pan
+version: 1.0.0
+repository-code: "https://github.com/PathYardHive/SAMNet"
+license: MIT

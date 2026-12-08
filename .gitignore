@@ -1,0 +1,78 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class*
+
+# Local manuscript, packaging tools and generated files
+/paper_revision/
+/output/
+/tmp/
+/scripts/audit_m03_reference.py
+/scripts/config_k_ablation.py
+/scripts/finish_m03_baselines.py
+/scripts/pack_local.py
+/scripts/package_m03_baselines.py
+/scripts/plot_m03_baselines.py
+/scripts/run_k_ablation.py
+/scripts/run_m03_baselines.py
+/scripts/setup_wsl.sh
+/scripts/summarize_m03_baselines.py
+
+# Local environments and credentials
+.env
+.env.*
+!.env.example
+.venv/
+*.pem
+*.key
+
+# Experiment outputs & checkpoints (generated at runtime)
+samnet/results/
+*.pth
+*.ckpt
+
+# Split / prediction outputs (generated at runtime)
+kfold_npz/
+kfold_run/
+kfold_samnet_preds/
+anndata/
+boundary/results/
+boundary/results_5fold/
+boundary/figures/
+external/
+
+# Statistics generated at repo root and local copies of experiment archives
+/stat_5fold_out/
+/results/m03_baselines/
+/results/stat_5fold_out/*/*
+!/results/stat_5fold_out/*/5fold_summary_mean_std.csv
+/results/**/*.npz
+*.zip
+*.tar
+*.tar.gz
+
+# Figures (generated)
+figures/*
+!figures/.gitkeep
+*.png
+*.pdf
+
+# Raw datasets (download separately, see data/README.md)
+data/*
+!data/README.md
+!data/annotations/
+/data/annotations/*
+!/data/annotations/*_cell_type_annotation_high_confidence.csv.gz
+!/data/annotations/GSM9049384_MERFISH_cell_annotation.csv.gz
+
+# Jupyter / IDE
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

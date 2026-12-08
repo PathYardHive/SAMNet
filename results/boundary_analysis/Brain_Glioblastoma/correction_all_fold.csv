@@ -1,0 +1,6 @@
+total_boundary_cells,baseline_error,sam_corrected,remaining_error,correction_rate_pct,fold
+1746,80,33,47,41.25,0
+2045,81,26,55,32.098765432098766,1
+1723,84,33,51,39.285714285714285,2
+1392,50,18,32,36.0,3
+1091,41,18,23,43.90243902439025,4

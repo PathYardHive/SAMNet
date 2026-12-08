@@ -1,0 +1,18 @@
+# Normalise all line endings to LF (the project targets Linux)
+* text=auto eol=lf
+
+# Binary files: no line-ending conversion
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.gz binary
+*.npz binary
+*.pth binary
+*.ckpt binary
+
+# Python / Markdown / configuration
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
