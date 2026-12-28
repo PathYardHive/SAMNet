@@ -1,0 +1,355 @@
+{
+  "Breast_Sample2": {
+    "n_cells": 116763,
+    "n_genes": 288,
+    "classes": [
+      "Adipocyte",
+      "B_Cell",
+      "Basal_Tumor",
+      "CAF",
+      "CD4_T",
+      "CD8_NK",
+      "Dendritic_Cell",
+      "Endothelial",
+      "Luminal_Tumor",
+      "Macrophage",
+      "Mast_Cell",
+      "Plasma_Cell"
+    ],
+    "original_raw_order_equal_training_metadata": true,
+    "frozen_h5ad_id_order_match": true,
+    "label_encoder_and_all_exported_truth_match": true,
+    "source_prediction_files": [
+      {
+        "path": "source_input_root/kfold_samnet_preds/Breast_Sample2/fold0_samnet_pred.csv",
+        "sha256": "5fea874f91fcd0a864e79972c7f52ca03ee40224a0d77cf012b797d59280a2cb"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Breast_Sample2/fold1_samnet_pred.csv",
+        "sha256": "a136ee75b0c3d9cfcbfe4f806e2731ae5afbf9e34b695c3ead8e4205f31fd064"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Breast_Sample2/fold2_samnet_pred.csv",
+        "sha256": "ce9bb2f85554503b088b1ab2793ef1170c1877840e76aca7a024b3a6f78ffdbe"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Breast_Sample2/fold3_samnet_pred.csv",
+        "sha256": "39f7caf8a9004821e1ecc95f3f2b87cb65ec46fdc8c1876c8de81a923973b17a"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Breast_Sample2/fold4_samnet_pred.csv",
+        "sha256": "0797773a3eb2a5cab5321acb4eb885fdf3bc8d3592eee0e24f18dfc9f31d2980"
+      }
+    ],
+    "annotation_path": "data/annotations/breast2_cell_type_annotation_high_confidence.csv.gz",
+    "annotation_sha256": "0a13409d2d24bf2afa352ecc038662c60a91100333a1113d4d191649c3c282ef"
+  },
+  "Lung": {
+    "n_cells": 161894,
+    "n_genes": 377,
+    "classes": [
+      "Alveolar_Epithelium",
+      "B_Cell",
+      "Bronchial_Epithelium",
+      "CAF",
+      "CD4_T",
+      "Dendritic_Cell",
+      "Endothelial",
+      "Lung_Adenocarcinoma",
+      "Lung_Cancer_Proliferating",
+      "Macrophage",
+      "Mast_Cell",
+      "Plasma_Cell",
+      "Vascular_Smooth_Muscle"
+    ],
+    "original_raw_order_equal_training_metadata": true,
+    "frozen_h5ad_id_order_match": true,
+    "label_encoder_and_all_exported_truth_match": true,
+    "source_prediction_files": [
+      {
+        "path": "source_input_root/kfold_samnet_preds/Lung/fold0_samnet_pred.csv",
+        "sha256": "a09f88f993af52df9e155130a26abc738baba23f17bb0459b152b4a5d2e2a080"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Lung/fold1_samnet_pred.csv",
+        "sha256": "34a0d647001b918fee8c95552fffa3b3ab687246b3876254809825560bd05faf"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Lung/fold2_samnet_pred.csv",
+        "sha256": "25f6c8486a98a02d1144b438a74c10bf196db4fbc67dc1811d8bb460ef2febb4"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Lung/fold3_samnet_pred.csv",
+        "sha256": "4f55fb1adf75051eb82bdcb55306766b68a993d791d0753b2a71c010a5ab158f"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Lung/fold4_samnet_pred.csv",
+        "sha256": "6f47d84615b63cc8d630f0a9af5ea68cc9bd6197c48779e863822b6db2b5b0c2"
+      }
+    ],
+    "annotation_path": "data/annotations/lung_cell_type_annotation_high_confidence.csv.gz",
+    "annotation_sha256": "3bc9ab354c995577dab1ef7aaa2047903e5b79f15ba93110449d77d25e61d4ac"
+  },
+  "Brain_Alzheimers": {
+    "n_cells": 44955,
+    "n_genes": 354,
+    "classes": [
+      "Astrocyte",
+      "Endothelial",
+      "Lymphocyte_TNK",
+      "Microglia_Activated",
+      "Neuron_GABAergic",
+      "Neuron_Glutamatergic",
+      "OPC",
+      "Oligodendrocyte",
+      "Pericyte_Vascular_Mural"
+    ],
+    "original_raw_order_equal_training_metadata": true,
+    "frozen_h5ad_id_order_match": true,
+    "label_encoder_and_all_exported_truth_match": true,
+    "source_prediction_files": [
+      {
+        "path": "source_input_root/kfold_samnet_preds/Brain_Alzheimers/fold0_samnet_pred.csv",
+        "sha256": "c0bfd489c5612f83bf43fe7075f0af170c2ad5c9fd3d76ee21d01e822146c36a"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Brain_Alzheimers/fold1_samnet_pred.csv",
+        "sha256": "35742f98e1286cf0b86f32ca9a59352189b1cb0d5c8caff606b15f326ec3b644"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Brain_Alzheimers/fold2_samnet_pred.csv",
+        "sha256": "08d68dc44f2b8c70065a7ca0c58920282867895f86cebcf10c2a1db5e72dc278"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Brain_Alzheimers/fold3_samnet_pred.csv",
+        "sha256": "cfd5389530d2c53faad788ab5145b86011e2ba126451022a9dd33ab38bca65dd"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Brain_Alzheimers/fold4_samnet_pred.csv",
+        "sha256": "72269ddb510c434cbe2ecec1332a9d53a72103185f782e2da0bae0263a7eb754"
+      }
+    ],
+    "annotation_path": "data/annotations/brain_cell_type_annotation_high_confidence.csv.gz",
+    "annotation_sha256": "4adfc878f9d40320273efdb94849215b19de9c72bde40c80adf45a09acd87d04"
+  },
+  "Brain_Glioblastoma": {
+    "n_cells": 37134,
+    "n_genes": 319,
+    "classes": [
+      "Astrocyte_Reactive",
+      "CD8_NK",
+      "Endothelial",
+      "Fibroblast",
+      "Microglia_Activated",
+      "Neuron_GABAergic",
+      "Neuron_Glutamatergic",
+      "OPC",
+      "Oligodendrocyte"
+    ],
+    "original_raw_order_equal_training_metadata": true,
+    "frozen_h5ad_id_order_match": true,
+    "label_encoder_and_all_exported_truth_match": true,
+    "source_prediction_files": [
+      {
+        "path": "source_input_root/kfold_samnet_preds/Brain_Glioblastoma/fold0_samnet_pred.csv",
+        "sha256": "9e2ba3490583ca58864cf23877de371c2e75d9a22f9e1700d9cb0b79013cdf50"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Brain_Glioblastoma/fold1_samnet_pred.csv",
+        "sha256": "3c5be77c361dbb117f59618f491e762d0eacf905d572f318874d1dd731721119"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Brain_Glioblastoma/fold2_samnet_pred.csv",
+        "sha256": "9a0cb6729e6f68e2b3a699e45292320441027648225c0773548880d697b49bec"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Brain_Glioblastoma/fold3_samnet_pred.csv",
+        "sha256": "989db188101321706d9e78d0cf0832395ea2a63cff7a2461a09530607708bb49"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Brain_Glioblastoma/fold4_samnet_pred.csv",
+        "sha256": "564e101aa6bfe82333e20dd5a8cbc4870e28342b4643aa791f4f7ad976d3860a"
+      }
+    ],
+    "annotation_path": "data/annotations/brain2_cell_type_annotation_high_confidence.csv.gz",
+    "annotation_sha256": "1c8f66613b6c50e110a5a488dab7f8fc3112a41454c9425030c099d5ec921e80"
+  },
+  "Kidney": {
+    "n_cells": 56504,
+    "n_genes": 377,
+    "classes": [
+      "CD4_T",
+      "CD8_T",
+      "Endothelial",
+      "Fibroblast",
+      "Macrophage",
+      "Mast_Cell",
+      "Mesangial_Cell",
+      "Mixed_Cell",
+      "Pericyte",
+      "Plasma_Cell",
+      "Vascular_Smooth_Muscle"
+    ],
+    "original_raw_order_equal_training_metadata": true,
+    "frozen_h5ad_id_order_match": true,
+    "label_encoder_and_all_exported_truth_match": true,
+    "source_prediction_files": [
+      {
+        "path": "source_input_root/kfold_samnet_preds/Kidney/fold0_samnet_pred.csv",
+        "sha256": "60bd2b195e71fb6c29ee650139a736b28b10bd15bc267a07a8e2bff3a7bf2972"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Kidney/fold1_samnet_pred.csv",
+        "sha256": "9a7dc05bdcfe86885de097a5f9e683b00c5bb7008fbf4a783babdea718c0de0a"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Kidney/fold2_samnet_pred.csv",
+        "sha256": "8b18a8a96ee2ff5e9184a8348e37e7fa62beb0852b4076edbd796b2c5bf3b285"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Kidney/fold3_samnet_pred.csv",
+        "sha256": "9b843b949cebe0477472df322f645435efdf78f1fe06e431c7582f9123217632"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Kidney/fold4_samnet_pred.csv",
+        "sha256": "c289745a5e76c24153ca8ce2bb63d0be2df30573f15efd9e70feebc449f67198"
+      }
+    ],
+    "annotation_path": "data/annotations/kidney_cell_type_annotation_high_confidence.csv.gz",
+    "annotation_sha256": "c67df77a8a739cf6d83c53978f560925b041cf153dacebf6eefc2bd68e1fd65a"
+  },
+  "Pancreas": {
+    "n_cells": 140194,
+    "n_genes": 377,
+    "classes": [
+      "Cycling Epithelial",
+      "Cycling_Epithelial_Tumor",
+      "Endocrine_Cell",
+      "Endothelial",
+      "Epithelial",
+      "Epithelial_Tumor",
+      "Fibroblast",
+      "Macrophage",
+      "Mast_Cell",
+      "Monocyte",
+      "Plasma_Cell",
+      "Secretory_Epithelial",
+      "Smooth_Muscle_Perivascular",
+      "T_cell"
+    ],
+    "original_raw_order_equal_training_metadata": true,
+    "frozen_h5ad_id_order_match": true,
+    "label_encoder_and_all_exported_truth_match": true,
+    "source_prediction_files": [
+      {
+        "path": "source_input_root/kfold_samnet_preds/Pancreas/fold0_samnet_pred.csv",
+        "sha256": "1dc276d7d0569fd77332f6c63d43ed82a46c606b8c10947597bf53595654d3e4"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Pancreas/fold1_samnet_pred.csv",
+        "sha256": "9e2913f53f905964648a41eacbd87301503f4293d3a1ee948717408eaf7e9a25"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Pancreas/fold2_samnet_pred.csv",
+        "sha256": "d3074ae7574f8baee48f8f97ac8aaaafa253f898b6d19f4526ce163793a1ce95"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Pancreas/fold3_samnet_pred.csv",
+        "sha256": "75b3dd5cf94e871435ab14e890e3e572e758687159fd05f4d17f1971db8a4c94"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Pancreas/fold4_samnet_pred.csv",
+        "sha256": "d6bdb209998e955fb3e8bbf1c9a9d01e19a324740da488b37af6fed763126d83"
+      }
+    ],
+    "annotation_path": "data/annotations/pancreas_cell_type_annotation_high_confidence.csv.gz",
+    "annotation_sha256": "51a4b694bcc73235f8b8226921c70213a2c73290a3d19479836e743e58649227"
+  },
+  "Skin": {
+    "n_cells": 99764,
+    "n_genes": 5006,
+    "classes": [
+      "CD4_T_cell",
+      "CD8_T_cell",
+      "Endothelial",
+      "Epidermal_Differentiated",
+      "Epidermal_Keratinocyte",
+      "Fibroblast",
+      "Macrophage",
+      "Mast_Cell",
+      "Melanocyte",
+      "Mixed_Cell",
+      "Pericyte",
+      "Plasma_Cell"
+    ],
+    "original_raw_order_equal_training_metadata": true,
+    "frozen_h5ad_id_order_match": null,
+    "label_encoder_and_all_exported_truth_match": true,
+    "source_prediction_files": [
+      {
+        "path": "source_input_root/kfold_samnet_preds/Skin/fold0_samnet_pred.csv",
+        "sha256": "01a4403afa172f6d5f269d2c0dec787104bfc30e4ddf915eb72afb756ac38a44"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Skin/fold1_samnet_pred.csv",
+        "sha256": "cb2e5c09a714f16d915db914238b9992ffc88b1265375d599d89c7a4bb7ee5b2"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Skin/fold2_samnet_pred.csv",
+        "sha256": "c40b19c66119b9200129f465b5f5659ffa30d231b7c23b68a41e86c44e2ecbd3"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Skin/fold3_samnet_pred.csv",
+        "sha256": "f18f0f68548c4428881efcd60799c9e60cc7986d418b73e08ca88f7c4e0b4482"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/Skin/fold4_samnet_pred.csv",
+        "sha256": "07d230fa3d2cea080224d09c348ea92aeeda3f0955d1c5bce4599788d2ed4fc8"
+      }
+    ],
+    "annotation_path": "data/annotations/skin_cell_type_annotation_high_confidence.csv.gz",
+    "annotation_sha256": "db0a6ad1474f31c31808c9be77e47407f5128cd9a101c5f464c6c216fddced13"
+  },
+  "MERFISH_Lung": {
+    "n_cells": 58919,
+    "n_genes": 550,
+    "classes": [
+      "B_cell",
+      "Endothelial",
+      "Epithelial_like",
+      "Fibroblast_CAF",
+      "Macrophage",
+      "Plasma_cell",
+      "T_cell",
+      "Tumor_Epithelial",
+      "Unassigned"
+    ],
+    "original_raw_order_equal_training_metadata": true,
+    "frozen_h5ad_id_order_match": null,
+    "label_encoder_and_all_exported_truth_match": true,
+    "source_prediction_files": [
+      {
+        "path": "source_input_root/kfold_samnet_preds/MERFISH_Lung/fold0_samnet_pred.csv",
+        "sha256": "5b0622fe0f506be896e66ad03ab76f1617961f62344011a2b57436afb02386a1"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/MERFISH_Lung/fold1_samnet_pred.csv",
+        "sha256": "085cb18f29bf25e064b309bed480dd535da95229443b9ccc51af09d7d33a1974"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/MERFISH_Lung/fold2_samnet_pred.csv",
+        "sha256": "65501618f83c52d32d746c6fb91480fcdbfd2dc261fc06fb675cc85e46464e67"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/MERFISH_Lung/fold3_samnet_pred.csv",
+        "sha256": "58016de7bdb5b653578aa365297de7200eb4e08df701a6462c0e20d6f29ea54a"
+      },
+      {
+        "path": "source_input_root/kfold_samnet_preds/MERFISH_Lung/fold4_samnet_pred.csv",
+        "sha256": "f9c9e64cfe4d30f50428129a7067619717017515a1a66ea1d86f2403927c1273"
+      }
+    ],
+    "annotation_path": "data/annotations/GSM9049384_MERFISH_cell_annotation.csv.gz",
+    "annotation_sha256": "6f74fbdfce1ac572591d5025658931be4edb934f2bd0cc526a8505e7e78b90b4"
+  }
+}

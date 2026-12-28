@@ -1,0 +1,61 @@
+{
+  "our_to_lineage": {
+    "Luminal_Tumor": "Epithelial",
+    "Basal_Tumor": "Epithelial",
+    "Luminal_Proliferating": "Epithelial",
+    "Basal_Secretory": "Epithelial",
+    "CAF": "Fibroblast",
+    "Pericyte": "Perivascular",
+    "Endothelial": "Endothelial",
+    "Macrophage": "Myeloid",
+    "CD4_T": "T_NK",
+    "CD8_NK": "T_NK",
+    "Treg": "T_NK",
+    "B_Cell": "B_lineage",
+    "Plasma_Cell": "B_lineage",
+    "Mast_Cell": "Mast"
+  },
+  "external_to_lineage": {
+    "DCIS_1": "Epithelial",
+    "DCIS_2": "Epithelial",
+    "Invasive_Tumor": "Epithelial",
+    "Prolif_Invasive_Tumor": "Epithelial",
+    "Myoepi_ACTA2+": "Epithelial",
+    "Myoepi_KRT15+": "Epithelial",
+    "Macrophages_1": "Myeloid",
+    "Macrophages_2": "Myeloid",
+    "IRF7+_DCs": "Myeloid",
+    "LAMP3+_DCs": "Myeloid",
+    "Stromal": "Fibroblast",
+    "Perivascular-Like": "Perivascular",
+    "Endothelial": "Endothelial",
+    "CD4+_T_Cells": "T_NK",
+    "CD8+_T_Cells": "T_NK",
+    "B_Cells": "B_lineage",
+    "Mast_Cells": "Mast"
+  },
+  "lineage_to_compartment": {
+    "Epithelial": "Epithelial",
+    "Fibroblast": "Stroma",
+    "Perivascular": "Stroma",
+    "Endothelial": "Stroma",
+    "Myeloid": "Immune",
+    "T_NK": "Immune",
+    "B_lineage": "Immune",
+    "Mast": "Immune"
+  },
+  "external_exclusions": [
+    "Unlabeled",
+    "Stromal_&_T_Cell_Hybrid",
+    "T_Cell_&_Tumor_Hybrid"
+  ],
+  "rules": [
+    "Semantic mappings fixed before calculating performance; no outcome-based remapping",
+    "All four epithelial/tumor predictions and external myoepithelial/tumor labels merge to epithelial; malignancy is not validated",
+    "T/NK and B/plasma lineages merged; myeloid contains macrophages/DC; this is not 14-class validation",
+    "External unresolved/hybrid references excluded identically for both models; no prediction-based filtering",
+    "External boundary uses original full retained-cell K=8 raw-coordinate graph; all eight neighbours and centre must have mapped external labels",
+    "External primary boundary threshold >=0.625 inherited from historical mask; sensitivities >=0.375,0.5,0.625,0.75,0.875 all reported",
+    "No training, no random seed or parameter search; historical boundary version distinct from Table1 version"
+  ]
+}

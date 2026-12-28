@@ -1,0 +1,6 @@
+reference_label,Endothelial,Epithelial,Immune,Mesenchymal,Schwann_program
+Endothelial,249,1,0,2,0
+Epithelial,7,7013,25,16,699
+Immune,0,0,87,0,0
+Mesenchymal,3,3,0,427,24
+Schwann_program,0,0,0,0,13

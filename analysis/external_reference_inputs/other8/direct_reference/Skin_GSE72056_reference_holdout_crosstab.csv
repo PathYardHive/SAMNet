@@ -1,0 +1,7 @@
+reference_label,B_lineage,Endothelial,Melanocytic_program,Mesenchymal,Myeloid,T_NK
+B_lineage,511,0,0,0,0,1
+Endothelial,0,62,0,0,0,0
+Melanocytic_program,4,1,1241,0,3,8
+Mesenchymal,1,1,16,38,0,0
+Myeloid,0,0,0,0,119,0
+T_NK,295,0,0,0,2,1794

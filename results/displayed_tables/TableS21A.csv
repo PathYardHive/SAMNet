@@ -1,0 +1,8 @@
+Region,Abundance,Cells,Baseline errors,Corrected,New errors,Net reduction,Net reductionper 100 cells,Net reduction / Baseline errors (%)
+Boundary,Common,"154,837","14,920","6,482","3,349","+3,133",+2.02,+21.00
+Boundary,Rare,"1,108",23,5,30,−25,−2.26,−108.70
+Boundary,All labels,"155,945","14,943","6,487","3,379","+3,108",+1.99,+20.80
+Non-boundary,Common,"559,471","35,317","16,207","6,968","+9,239",+1.65,+26.16
+Non-boundary,Rare,"2,075",68,23,52,−29,−1.40,−42.65
+Non-boundary,All labels,"561,546","35,385","16,230","7,020","+9,210",+1.64,+26.03
+All cells,All labels,"717,491","50,328","22,717","10,399","+12,318",+1.72,+24.48

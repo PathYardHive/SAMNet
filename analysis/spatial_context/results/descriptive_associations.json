@@ -1,0 +1,68 @@
+{
+  "unadjusted_tests": "Two-sided, exact permutation across dataset ranks. Descriptive only.",
+  "largest_class_share": {
+    "n": 9,
+    "rho": -0.3833333333333333,
+    "p_exact_two_sided": 0.3125,
+    "leave_one_dataset_out_rho_min": -0.5714285714285715,
+    "leave_one_dataset_out_rho_max": -0.19047619047619052
+  },
+  "uniform_boundary_share": {
+    "n": 7,
+    "rho": -0.3928571428571428,
+    "p_exact_two_sided": 0.3956349206349206,
+    "leave_one_dataset_out_rho_min": -0.5428571428571429,
+    "leave_one_dataset_out_rho_max": -0.08571428571428573
+  },
+  "uniform_boundary_archive_sha256_by_fold": {
+    "Breast_Rep1": [
+      "a7ed53222e25535d594a34bed65b4ece91809226b0aceea22cac889c5abcaba4",
+      "23aacf4fd19dbf6bd49244865d36105f757aec791e3bb79a1aa7d0d00034dd6f",
+      "7f2ba0156ccca55bcfa215cc679ee5ffac8a45de0ae4eb7cb327156a318c179e",
+      "1a6274aed5f5cfa082fd98b1e59727d2b67f73fe84422f1267c4cfa7189f771b",
+      "3cdd7abc00bbfa833d93a10b87c834f5e1ebb8b15dedac23298fe4f7c5b0520b"
+    ],
+    "Breast_Sample2": [
+      "86b8ecd6c8b274363d74d77d220cfee646687e54adc39050fc28577c0e0148d6",
+      "944145d7abc526e7dfcc5c7f5ae3dbb96116f9d7064d361974041e52520c3cef",
+      "cb2f39c7aac5eafc78577c9e4696cb5c12e3d8bdbf7111a0a45fdbbe91154a0a",
+      "ea507812aa2baa0147692f9c710810ef39f5d275d55deb18109977725ab631c2",
+      "57648d260d97f9c924cfcdcde0db6d3b4a3ec1ea2b244905ec7e1de8c10437ce"
+    ],
+    "Lung": [
+      "28b6833b2dc676ee735d5c5cd9617abcd82fd88f336edb24a2da400a4527c9ab",
+      "de82c37ec618b0c1194dab08d89c4b5a3e202783181c6a0d8653f3cdd5a0115f",
+      "c37e5771c6a7eae01c185b2fb86003f06c7d2f370377f0577fc56069cde0dfb3",
+      "14c2f2c6c7219e923fbd43187cf5753d063c3336883359db4b483ef28223e450",
+      "bc12731a3f2710021781544f8e91a25d0a229c42b4925bdb095b0c65d68be071"
+    ],
+    "Brain_Alzheimers": [
+      "833f1588f9b7966e71f8546acc743957e692cfba81cc231e59ae9b010c1a0dfe",
+      "d27eb0c2412f1d7b7e674b6f98887248f945d9f4681ad028df5146a3f0a03ff0",
+      "9b895bdb565e2b1082cd80f65d17a1c8d25efdf2a5d119b429f75739f193b33a",
+      "96502fba72e89310579e795a88ffedf6fc3ea28f64147d5ffc29201f565d6bf5",
+      "51a5a5831cbcc89dcbebba9163dd39192873d24ee2b9472dfdb343fcb19143cc"
+    ],
+    "Brain_Glioblastoma": [
+      "8cdfc12cef70eb94e04926d1a28deddfd3bd396eb1629fd2d54f0d51bbdef28e",
+      "ab500ad329b17740b3a3709134d4a591ec777d6ea74e82e15612dac9570f5ad4",
+      "c459f4e98ad1382df189ff205cd1c584288555396c1e3fe6116ee6e67e806aa7",
+      "5f7b5826639d10d754f02321d5d1669508b7f5b834bc0000468d0f1c051dd99a",
+      "b5ba730a314247845440936d603f95c4f7fe8ea697c787dbf5178db20b92040d"
+    ],
+    "Kidney": [
+      "772d4d2dcafbf84a8b5ab7b7516a04dcc27682b94099ad2314d56117af8988bc",
+      "62bfc8e90e3f28aa33304b60c873e059f65da71bb3b1ce151660ff6c336cc4b6",
+      "7c20c57b5006fc13cc031b0f5f5779a86d002c86ef824ebacd948c975aa3dfe1",
+      "afdb1b5241f2e6c6f01f770bc207abbbb2dc1d63165bb63df412be1ce8eeebc7",
+      "131cdd6c5c1c542beaa16e4b163ef14a5e55ad2d27e950dbccaf19fc085b0198"
+    ],
+    "Pancreas": [
+      "b2a8cb79c1ccd9f3b84ca0448212c8fc47082e50b46d12bc361d56cda469e412",
+      "e6f4b194de99cc606c304be1c30249da318903c1a4bacbc727577b982055390e",
+      "f0355d24dbc4c837eb6e6a822c422447a08511c12aa642e8552a779ddfe1e4f3",
+      "b4d7770c2c7b0ec384ac726bb9f79464ee76e29c329cddd6e2e2921961561b33",
+      "58019a7ed199205ab149a262c7f1b0f8d310c2bfaa35fdfc1925bfd92d839ca5"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "current_main_summary_matches_table1_mean_and_std": true,
+  "current_main_runs_exactly_reproduce_saved_metrics": 90,
+  "verification": "Recomputed from aligned test predictions. Class weights and checkpoint hashes were verified for all 90 primary fits.",
+  "policy": "train_only"
+}

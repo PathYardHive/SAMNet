@@ -1,0 +1,124 @@
+{
+  "prediction_mapping": {
+    "Breast_Sample2": {
+      "Adipocyte": "Adipocyte",
+      "B_Cell": "B_lineage",
+      "Basal_Tumor": "Epithelial",
+      "CAF": "Mesenchymal",
+      "CD4_T": "T_NK",
+      "CD8_NK": "T_NK",
+      "Dendritic_Cell": "Myeloid",
+      "Endothelial": "Endothelial",
+      "Luminal_Tumor": "Epithelial",
+      "Macrophage": "Myeloid",
+      "Mast_Cell": "Mast",
+      "Plasma_Cell": "B_lineage"
+    },
+    "Lung": {
+      "Alveolar_Epithelium": "Epithelial",
+      "B_Cell": "B_lineage",
+      "Bronchial_Epithelium": "Epithelial",
+      "CAF": "Mesenchymal",
+      "CD4_T": "T_NK",
+      "Dendritic_Cell": "Myeloid",
+      "Endothelial": "Endothelial",
+      "Lung_Adenocarcinoma": "Epithelial",
+      "Lung_Cancer_Proliferating": "Epithelial",
+      "Macrophage": "Myeloid",
+      "Mast_Cell": "Mast",
+      "Plasma_Cell": "B_lineage",
+      "Vascular_Smooth_Muscle": "Mesenchymal"
+    },
+    "Brain_Alzheimers": {
+      "Astrocyte": "Glial_program",
+      "Endothelial": "Endothelial",
+      "Lymphocyte_TNK": "T_NK",
+      "Microglia_Activated": "Myeloid",
+      "Neuron_GABAergic": "Neuronal_program",
+      "Neuron_Glutamatergic": "Neuronal_program",
+      "OPC": "Glial_program",
+      "Oligodendrocyte": "Glial_program",
+      "Pericyte_Vascular_Mural": "Mesenchymal"
+    },
+    "Brain_Glioblastoma": {
+      "Astrocyte_Reactive": "Glial_program",
+      "CD8_NK": "T_NK",
+      "Endothelial": "Endothelial",
+      "Fibroblast": "Mesenchymal",
+      "Microglia_Activated": "Myeloid",
+      "Neuron_GABAergic": "Neuronal_program",
+      "Neuron_Glutamatergic": "Neuronal_program",
+      "OPC": "Glial_program",
+      "Oligodendrocyte": "Glial_program"
+    },
+    "Kidney": {
+      "CD4_T": "Immune",
+      "CD8_T": "Immune",
+      "Endothelial": "Endothelial",
+      "Fibroblast": "Mesenchymal",
+      "Macrophage": "Immune",
+      "Mast_Cell": "Immune",
+      "Mesangial_Cell": "Mesenchymal",
+      "Mixed_Cell": "Unknown",
+      "Pericyte": "Mesenchymal",
+      "Plasma_Cell": "Immune",
+      "Vascular_Smooth_Muscle": "Mesenchymal"
+    },
+    "Pancreas": {
+      "Cycling Epithelial": "Epithelial",
+      "Cycling_Epithelial_Tumor": "Epithelial",
+      "Endocrine_Cell": "Epithelial",
+      "Endothelial": "Endothelial",
+      "Epithelial": "Epithelial",
+      "Epithelial_Tumor": "Epithelial",
+      "Fibroblast": "Mesenchymal",
+      "Macrophage": "Immune",
+      "Mast_Cell": "Immune",
+      "Monocyte": "Immune",
+      "Plasma_Cell": "Immune",
+      "Secretory_Epithelial": "Epithelial",
+      "Smooth_Muscle_Perivascular": "Mesenchymal",
+      "T_cell": "Immune"
+    },
+    "Skin": {
+      "CD4_T_cell": "T_NK",
+      "CD8_T_cell": "T_NK",
+      "Endothelial": "Endothelial",
+      "Epidermal_Differentiated": "Keratinocyte",
+      "Epidermal_Keratinocyte": "Keratinocyte",
+      "Fibroblast": "Mesenchymal",
+      "Macrophage": "Myeloid",
+      "Mast_Cell": "Mast",
+      "Melanocyte": "Melanocytic_program",
+      "Mixed_Cell": "Unknown",
+      "Pericyte": "Mesenchymal",
+      "Plasma_Cell": "B_lineage"
+    },
+    "MERFISH_Lung": {
+      "B_cell": "B_lineage",
+      "Endothelial": "Endothelial",
+      "Epithelial_like": "Epithelial",
+      "Fibroblast_CAF": "Mesenchymal",
+      "Macrophage": "Myeloid",
+      "Plasma_cell": "B_lineage",
+      "T_cell": "T_NK",
+      "Tumor_Epithelial": "Epithelial",
+      "Unassigned": "Unknown"
+    }
+  },
+  "comparison": "Frozen exported out-of-fold Baseline vs SAMNet on external-only selected cells; GAT and GraphSAGE also retained",
+  "reference_confidence_primary": [
+    0.2,
+    0.05,
+    10
+  ],
+  "reference_confidence_strict": [
+    0.3,
+    0.1,
+    10
+  ],
+  "boundary": "8 nearest other cells on raw float32 coordinates; full external-known neighborhood required; external compartment heterogeneity >=0.625",
+  "certified_boundary": "Center accepted; at least 5 of original 8 nearest neighbors are accepted and in a different external compartment. Unknown neighbors never count as different. This guarantees the heterogeneity lower bound >=0.625, conditional on accepted external labels. Added to address missing-neighbor coverage, without selecting on SAMNet outcomes. Full-neighborhood analysis retained as sensitivity.",
+  "thresholds_fixed_before_scoring": true,
+  "skin_consensus": "Additional subset: direct melanoma reference agrees with healthy-skin classifier at broad lineage; no target labels used in selection"
+}

@@ -1,0 +1,8 @@
+reference_label,B_lineage,Endothelial,Epithelial,Mast,Mesenchymal,Myeloid,T_NK
+B_lineage,1532,2,6,6,1,35,42
+Endothelial,2,1242,0,1,0,9,5
+Epithelial,3,3,2082,6,4,20,24
+Mast,0,1,0,1744,0,7,0
+Mesenchymal,1,0,0,1,1300,6,6
+Myeloid,52,2,1,13,0,2118,14
+T_NK,1,0,0,0,0,1,2198

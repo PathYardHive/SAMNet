@@ -1,0 +1,7 @@
+reference_label,Astroglial_program,Endothelial,Myeloid,Neuronal_program,Oligodendroglial_program
+Astroglial_program,60,0,0,1,1
+Endothelial,1,14,0,0,5
+Myeloid,0,0,14,0,2
+Neuronal_program,4,1,2,121,3
+OPC_program,0,0,8,0,10
+Oligodendroglial_program,0,0,1,1,36

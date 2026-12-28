@@ -1,0 +1,84 @@
+{
+  "dataset": "Lung",
+  "n": 161894,
+  "boundary_n": 35931,
+  "interior_n": 125963,
+  "gate_boundary_mean": 0.34518622421548995,
+  "gate_interior_mean": 0.3944386458205631,
+  "gate_boundary_median": 0.3359810825851228,
+  "gate_interior_median": 0.42995403334498405,
+  "confidence_mean": 0.9774361252784729,
+  "nonself_edges": 1133258,
+  "self_edges": 323788,
+  "distinct_node_zero_distance": 0,
+  "rho": -0.6950644231648346,
+  "plot_edges": 15000,
+  "paired_counts": {
+    "both_correct": 32701,
+    "both_wrong": 1449,
+    "corrected": 1101,
+    "new_error": 680
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "n": 39396,
+      "edge_instances": 354495,
+      "self_instances": 78792,
+      "prediction_mismatches": 0,
+      "method": "complete incoming-edge subset",
+      "checkpoint_sha256": "1166f1e1e275d3de917b37f131e1f8c9a0781320b925c642a0b571aaf16d9467",
+      "expected_inventory_hash": "1166f1e1e275d3de917b37f131e1f8c9a0781320b925c642a0b571aaf16d9467",
+      "prediction_sha256": "f7f440680524dcafec7029890c56bc9711680db2816d4cc5b572ef2218c2815d",
+      "boundary_sha256": "28b6833b2dc676ee735d5c5cd9617abcd82fd88f336edb24a2da400a4527c9ab"
+    },
+    {
+      "fold": 1,
+      "n": 40905,
+      "edge_instances": 368062,
+      "self_instances": 81810,
+      "prediction_mismatches": 0,
+      "method": "complete incoming-edge subset",
+      "checkpoint_sha256": "30f0bc52bb1ead8faf2dd2299fd0b6ef359ee84130c06cc14efa8f5ac74697c6",
+      "expected_inventory_hash": "30f0bc52bb1ead8faf2dd2299fd0b6ef359ee84130c06cc14efa8f5ac74697c6",
+      "prediction_sha256": "f0177fc06301046ba454c7a0ed31667ea05c1114e8080f6012e371e76d69ecb3",
+      "boundary_sha256": "de82c37ec618b0c1194dab08d89c4b5a3e202783181c6a0d8653f3cdd5a0115f"
+    },
+    {
+      "fold": 2,
+      "n": 20034,
+      "edge_instances": 180440,
+      "self_instances": 40068,
+      "prediction_mismatches": 0,
+      "method": "complete incoming-edge subset",
+      "checkpoint_sha256": "6be31badf0bd85a7106cba9045162e7d37ec3ab7b13be13ced1f12861188823d",
+      "expected_inventory_hash": "6be31badf0bd85a7106cba9045162e7d37ec3ab7b13be13ced1f12861188823d",
+      "prediction_sha256": "e6afeef8f8043086d4437ecfd982b0a85ba39106ae3f0eb3b62c5b28d22e8364",
+      "boundary_sha256": "c37e5771c6a7eae01c185b2fb86003f06c7d2f370377f0577fc56069cde0dfb3"
+    },
+    {
+      "fold": 3,
+      "n": 34499,
+      "edge_instances": 310424,
+      "self_instances": 68998,
+      "prediction_mismatches": 0,
+      "method": "complete incoming-edge subset",
+      "checkpoint_sha256": "671efc69a7b373e113f1f67de5934920246f0f3bc0d3a9115d495da95047d34c",
+      "expected_inventory_hash": "671efc69a7b373e113f1f67de5934920246f0f3bc0d3a9115d495da95047d34c",
+      "prediction_sha256": "854b5c79d15bb274bf9b2e9062aae4576eef440bffb55cd803cbe1f4f71d1496",
+      "boundary_sha256": "14c2f2c6c7219e923fbd43187cf5753d063c3336883359db4b483ef28223e450"
+    },
+    {
+      "fold": 4,
+      "n": 27060,
+      "edge_instances": 243625,
+      "self_instances": 54120,
+      "prediction_mismatches": 0,
+      "method": "complete incoming-edge subset",
+      "checkpoint_sha256": "36ef44e22cbd0076caf792d91b998841eb001f3ad97736794edca01ca2d635b7",
+      "expected_inventory_hash": "36ef44e22cbd0076caf792d91b998841eb001f3ad97736794edca01ca2d635b7",
+      "prediction_sha256": "c98a9869cb63fc62e8977bbf3d94e3921e80f72b28ec8e36c3c0f4a069cec232",
+      "boundary_sha256": "bc12731a3f2710021781544f8e91a25d0a229c42b4925bdb095b0c65d68be071"
+    }
+  ]
+}

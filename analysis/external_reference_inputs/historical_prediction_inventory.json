@@ -1,0 +1,119 @@
+{
+  "boundary_columns": [
+    "cell_id",
+    "x_centroid",
+    "y_centroid",
+    "boundary",
+    "heterogeneity",
+    "interface"
+  ],
+  "prediction_count": 160047,
+  "prediction_id_range": [
+    2,
+    167780
+  ],
+  "mapping": {
+    "0": "B_Cell",
+    "1": "Basal_Secretory",
+    "2": "Basal_Tumor",
+    "3": "CAF",
+    "4": "CD4_T",
+    "5": "CD8_NK",
+    "6": "Endothelial",
+    "7": "Luminal_Proliferating",
+    "8": "Luminal_Tumor",
+    "9": "Macrophage",
+    "10": "Mast_Cell",
+    "11": "Pericyte",
+    "12": "Plasma_Cell",
+    "13": "Treg"
+  },
+  "output_columns": [
+    "cell_id",
+    "cell_type",
+    "true_label",
+    "baseline",
+    "x_centroid",
+    "y_centroid",
+    "samnet",
+    "fold",
+    "x_centroid_boundary",
+    "y_centroid_boundary",
+    "boundary",
+    "heterogeneity",
+    "interface"
+  ],
+  "raw_cells": {
+    "n": 167780,
+    "id_range": [
+      "1",
+      "167780"
+    ],
+    "head": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "matrix_barcodes": {
+    "n": 167780,
+    "first": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "last": [
+      "167776",
+      "167777",
+      "167778",
+      "167779",
+      "167780"
+    ]
+  },
+  "source_files": [
+    {
+      "path": "source_input_root/BoundaryValidation/results_5fold/Breast_Rep1/baseline_test_prediction_fold0.csv",
+      "sha256": "dc7dd8fd6ce6c3bc67bf652c8a236bb150b512755b8d34eb5d7a6eb59f77b9f3"
+    },
+    {
+      "path": "source_input_root/BoundaryValidation/results_5fold/Breast_Rep1/baseline_test_prediction_fold1.csv",
+      "sha256": "af9e1f155f0484d0c73101e6f63f0144c675e94c43635be454950f784dddf7f0"
+    },
+    {
+      "path": "source_input_root/BoundaryValidation/results_5fold/Breast_Rep1/baseline_test_prediction_fold2.csv",
+      "sha256": "8e23503f5649bc4f0905f6c5c07153ee60b0b23fdf7eab38ad613ab2b82e652a"
+    },
+    {
+      "path": "source_input_root/BoundaryValidation/results_5fold/Breast_Rep1/baseline_test_prediction_fold3.csv",
+      "sha256": "4a5418b4006d05a7e7eb04f14fb5203f1003cb627476f48ecd5910103b1fba95"
+    },
+    {
+      "path": "source_input_root/BoundaryValidation/results_5fold/Breast_Rep1/baseline_test_prediction_fold4.csv",
+      "sha256": "9dba5aeec3b9089c64bed94f4992db62ad474a772a3718c61d54720ccb2e1a49"
+    },
+    {
+      "path": "source_input_root/BoundaryValidation/results_5fold/Breast_Rep1/sgmp_test_prediction_fold0.csv",
+      "sha256": "53da3fc32bde252b020f471e056c11edc4534d8f3a9b199959a6f95e18ecd5b8"
+    },
+    {
+      "path": "source_input_root/BoundaryValidation/results_5fold/Breast_Rep1/sgmp_test_prediction_fold1.csv",
+      "sha256": "45537b04c70d26db831adab78c7e0195b8ec4feda6b22a7b652bbc584737b080"
+    },
+    {
+      "path": "source_input_root/BoundaryValidation/results_5fold/Breast_Rep1/sgmp_test_prediction_fold2.csv",
+      "sha256": "0ac6d7b799bf41e90ebe74833eb30c6ccbb3c2b43a40ac75ed812cb8cb01542a"
+    },
+    {
+      "path": "source_input_root/BoundaryValidation/results_5fold/Breast_Rep1/sgmp_test_prediction_fold3.csv",
+      "sha256": "069c9872c1a7a0b47cffc0c6a29231336fb3f4378bda6239d14f1a7959b89320"
+    },
+    {
+      "path": "source_input_root/BoundaryValidation/results_5fold/Breast_Rep1/sgmp_test_prediction_fold4.csv",
+      "sha256": "4d7bf94d170206c2af53f0507d2b95ea5f2e77617593bb37460a2b8dc405805f"
+    }
+  ]
+}

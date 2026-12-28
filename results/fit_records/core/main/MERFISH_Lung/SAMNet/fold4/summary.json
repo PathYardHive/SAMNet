@@ -1,0 +1,111 @@
+{
+  "dataset": "MERFISH_Lung",
+  "model": "SAMNet",
+  "fold": 4,
+  "policy": "train_only",
+  "seed": 42,
+  "initial_model_sha256": "7abfd6d320e200ff0f65f88b8d946650bac04bde61281c964aef0557a9bb9958",
+  "graph_nodes": 58919,
+  "graph_edges": 530271,
+  "epochs_limit": 100,
+  "validation_patience": 50,
+  "lr": 0.005,
+  "weight_decay": 0.0001,
+  "clip_norm": 5.0,
+  "schedule": "constant",
+  "class_weights": [
+    4.154973313925279,
+    1.7811473023004285,
+    1.127356503422854,
+    0.7622888069931812,
+    1.2619216033009137,
+    1.3019826065803077,
+    0.9441247161032833,
+    0.306260103285982,
+    8.761407816656435
+  ],
+  "class_names": [
+    "B_cell",
+    "Endothelial",
+    "Epithelial_like",
+    "Fibroblast_CAF",
+    "Macrophage",
+    "Plasma_cell",
+    "T_cell",
+    "Tumor_Epithelial",
+    "Unassigned"
+  ],
+  "class_counts": {
+    "B_cell": 1145,
+    "Endothelial": 2671,
+    "Epithelial_like": 4220,
+    "Fibroblast_CAF": 6241,
+    "Macrophage": 3770,
+    "Plasma_cell": 3654,
+    "T_cell": 5039,
+    "Tumor_Epithelial": 15534,
+    "Unassigned": 543
+  },
+  "split_counts": {
+    "train": 42817,
+    "val": 8237,
+    "test": 7865
+  },
+  "split_class_counts": {
+    "train": [
+      1145,
+      2671,
+      4220,
+      6241,
+      3770,
+      3654,
+      5039,
+      15534,
+      543
+    ],
+    "val": [
+      26,
+      435,
+      1079,
+      752,
+      710,
+      1073,
+      380,
+      3693,
+      89
+    ],
+    "test": [
+      45,
+      431,
+      1252,
+      534,
+      379,
+      278,
+      519,
+      4337,
+      90
+    ]
+  },
+  "source_split_sha256": "2ab215b7c75e27c53d8fa785c7865d2d79491ea94a27a3294d87343296a2025c",
+  "device": "cpu",
+  "torch": "2.1.0+cu121",
+  "dgl": "2.1.0",
+  "threads": 3,
+  "batch_size": 8192,
+  "aggregation_kernel": "index_add",
+  "compact_node_projection": true,
+  "best_validation_macro_f1": 0.8132702571213517,
+  "best_epoch": 95,
+  "last_epoch": 99,
+  "elapsed_seconds": 222.77454970100007,
+  "test_metrics": {
+    "acc": 0.8811188811188811,
+    "macro_f1": 0.8242458263596074,
+    "weighted_f1": 0.8823139384995806
+  },
+  "checkpoint_sha256": "0477498e193fd875d9f496df65d37d56def4a5d8dd5d3ba88f60ac1ac3cf52cb",
+  "prediction_sha256": "c77f0a3b355052bda5a623a1a73f9c68a2168f7108c00038036f6caafd399ddd",
+  "checkpoint_member": "MERFISH_Lung/checkpoint_sgmp_G_fold4.pth",
+  "training_history": "results/fit_records/core/main/MERFISH_Lung/SAMNet/fold4/training.csv",
+  "prediction_file": "results/predictions/MERFISH_Lung/fold4.csv.gz"
+}

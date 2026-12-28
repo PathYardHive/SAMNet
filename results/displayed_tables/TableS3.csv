@@ -1,0 +1,10 @@
+Hyperparameter,Value,Hyperparameter,Value
+Number of spatial partition grids,8 × 8,Weight decay,1*10-4
+KNN query size K,8,Fixed learning rate,5 × 10⁻³
+Outer hidden dimension,64,Maximum number of training epochs,100
+Number of attention heads,4,Early-stopping patience,50
+Graph module dropout,0.3,Maximum gradient clipping norm,5
+Classification head dropout,0.3,Global random seed,42
+Spatial split rule,Five spatial folds with an 8:1 training-to-validation block ratio among remaining blocks,Attention dropout,0.1
+SGMP per-head dimension,64,Optimiser,AdamW
+Class weights,Training labels only,Loss,Weighted cross-entropy

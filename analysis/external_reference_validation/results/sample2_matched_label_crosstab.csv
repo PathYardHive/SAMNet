@@ -1,0 +1,7 @@
+transfer_label,B_lineage,Endothelial,Epithelial,Mesenchymal,Myeloid,T_NK
+B_lineage,904,0,1,4,12,8
+Endothelial,11,6162,16,27,10,30
+Epithelial,0,6,18524,241,5,10
+Mesenchymal,345,1871,1211,12293,250,28
+Myeloid,519,114,417,914,11668,845
+T_NK,1184,490,73,1154,445,16406

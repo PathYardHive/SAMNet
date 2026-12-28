@@ -1,0 +1,4 @@
+Reference label set,Cells (n),Baseline Macro F1 (%),SAMNet Macro F1 (%),Δ Macro F1 [95% interval]
+Primary reference labels,"13,641",80.41,80.67,"+0.26 [−0.12, +0.66]"
+Independent scRNA transfer,"13,641",78.20,78.59,"+0.39 [−0.0042, +0.82]"
+Published same-section annotation,"13,641",77.23,77.53,"+0.30 [−0.10, +0.73]"

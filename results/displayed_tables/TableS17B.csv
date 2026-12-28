@@ -1,0 +1,5 @@
+Fixed scoring cohort,Cells (n),Reference labelagreement (%),Agreement contrast,Macro F1 contrast,Weighted F1 contrast
+All matched cells,"76,198",86.56,"+0.14 [+0.03, +0.24]","+0.63 [+0.42, +0.84]","+0.13 [+0.03, +0.24]"
+scRNA-defined boundary,"4,309",82.71,"−0.12 [−0.65, +0.48]","−0.15 [−0.98, +0.81]","−0.09 [−0.59, +0.46]"
+Published-label boundary,"14,021",77.83,"+0.05 [−0.19, +0.27]","+0.39 [+0.07, +0.73]","−0.02 [−0.25, +0.20]"
+Intersection of both boundaries,"3,333",92.98,"−0.12 [−0.49, +0.24]","+0.10 [−0.64, +0.99]","−0.10 [−0.47, +0.25]"

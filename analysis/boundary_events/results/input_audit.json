@@ -1,0 +1,313 @@
+{
+  "prediction_family": "current_main Table 1",
+  "boundary": "archived original reference-label masks",
+  "bootstrap": {
+    "seed": 20261214,
+    "replicates": 5000,
+    "grid": "8x8 on full retained section",
+    "family": "8 primary interface-vs-rest contrasts per metric (Bonferroni intervals)"
+  },
+  "datasets": {
+    "Breast_Rep1": {
+      "n_retained": 160047,
+      "n_boundary": 30101,
+      "original_threshold": 0.625,
+      "exact_section_aggregate_match": true,
+      "source_inputs": [
+        {
+          "fold": 0,
+          "n": 30174,
+          "boundary_sha256": "a7ed53222e25535d594a34bed65b4ece91809226b0aceea22cac889c5abcaba4",
+          "prediction_sha256": "26e75cf45e13eafa2565acbd647eb1ee73be46fb0499396ea6266faa5151ee02"
+        },
+        {
+          "fold": 1,
+          "n": 33919,
+          "boundary_sha256": "23aacf4fd19dbf6bd49244865d36105f757aec791e3bb79a1aa7d0d00034dd6f",
+          "prediction_sha256": "8ebb38dfcfb1b1c0cf9014873a88d9707f3c02cc25e3adb9a4333e58388846b5"
+        },
+        {
+          "fold": 2,
+          "n": 30416,
+          "boundary_sha256": "7f2ba0156ccca55bcfa215cc679ee5ffac8a45de0ae4eb7cb327156a318c179e",
+          "prediction_sha256": "11dc1adce3c705f1420c9f36693684ab81c6e89f88038b4d7d1134555f554579"
+        },
+        {
+          "fold": 3,
+          "n": 29535,
+          "boundary_sha256": "1a6274aed5f5cfa082fd98b1e59727d2b67f73fe84422f1267c4cfa7189f771b",
+          "prediction_sha256": "d704fe50bd0410c1be9ea0f9ecfa5a84869ccde120fdccae4bc37fbb64057c21"
+        },
+        {
+          "fold": 4,
+          "n": 36003,
+          "boundary_sha256": "3cdd7abc00bbfa833d93a10b87c834f5e1ebb8b15dedac23298fe4f7c5b0520b",
+          "prediction_sha256": "81f45a2afb56214ed6f111ed271b1a958ba09635f63a2ee456f394ba4d42f167"
+        }
+      ],
+      "knn_heterogeneity_disagreements_all_cells": 0,
+      "knn_heterogeneity_disagreements_boundary_cells": 0,
+      "archived_opposite_not_dominant_under_knn_recheck": 0,
+      "self_remaining_after_archived_knn_self_removal": 0,
+      "tied_dominant_neighborhoods": 1135
+    },
+    "Breast_Sample2": {
+      "n_retained": 116763,
+      "n_boundary": 23101,
+      "original_threshold": 0.625,
+      "exact_section_aggregate_match": true,
+      "source_inputs": [
+        {
+          "fold": 0,
+          "n": 24100,
+          "boundary_sha256": "86b8ecd6c8b274363d74d77d220cfee646687e54adc39050fc28577c0e0148d6",
+          "prediction_sha256": "208a5796a3a9d18399f2f57892c04a2fc196da41e26fd9b44dd93c1952ba4299"
+        },
+        {
+          "fold": 1,
+          "n": 16183,
+          "boundary_sha256": "944145d7abc526e7dfcc5c7f5ae3dbb96116f9d7064d361974041e52520c3cef",
+          "prediction_sha256": "d93077919f14a729a738ae9b0e4b185ea7089df15f660ef1b0ed073e5210c97b"
+        },
+        {
+          "fold": 2,
+          "n": 24589,
+          "boundary_sha256": "cb2f39c7aac5eafc78577c9e4696cb5c12e3d8bdbf7111a0a45fdbbe91154a0a",
+          "prediction_sha256": "eaee885c578d29f83231ba2ddfc2a16506e9b3d506c853043953cf3a5cde261c"
+        },
+        {
+          "fold": 3,
+          "n": 25276,
+          "boundary_sha256": "ea507812aa2baa0147692f9c710810ef39f5d275d55deb18109977725ab631c2",
+          "prediction_sha256": "c606d5db98f490a40b6664ad5aa1c61beaeb9f1cbcb5619d0d8a1dbc5690b78f"
+        },
+        {
+          "fold": 4,
+          "n": 26615,
+          "boundary_sha256": "57648d260d97f9c924cfcdcde0db6d3b4a3ec1ea2b244905ec7e1de8c10437ce",
+          "prediction_sha256": "2d7ea5ebd889ae750e22a7c36d296819f102f43e81bfcdf55c622be4e828f56a"
+        }
+      ],
+      "knn_heterogeneity_disagreements_all_cells": 0,
+      "knn_heterogeneity_disagreements_boundary_cells": 0,
+      "archived_opposite_not_dominant_under_knn_recheck": 0,
+      "self_remaining_after_archived_knn_self_removal": 0,
+      "tied_dominant_neighborhoods": 697
+    },
+    "Lung": {
+      "n_retained": 161894,
+      "n_boundary": 35931,
+      "original_threshold": 0.625,
+      "exact_section_aggregate_match": true,
+      "source_inputs": [
+        {
+          "fold": 0,
+          "n": 39396,
+          "boundary_sha256": "28b6833b2dc676ee735d5c5cd9617abcd82fd88f336edb24a2da400a4527c9ab",
+          "prediction_sha256": "4d30d352800b15476581e3a839a0e760a7727801a2f33ceefe4e470e6bf7a91d"
+        },
+        {
+          "fold": 1,
+          "n": 40905,
+          "boundary_sha256": "de82c37ec618b0c1194dab08d89c4b5a3e202783181c6a0d8653f3cdd5a0115f",
+          "prediction_sha256": "16fabc8f6ea23030867524223e950ecbe19bfe5bb733a9960b95471fc969e166"
+        },
+        {
+          "fold": 2,
+          "n": 20034,
+          "boundary_sha256": "c37e5771c6a7eae01c185b2fb86003f06c7d2f370377f0577fc56069cde0dfb3",
+          "prediction_sha256": "57572e9b5f00ce359a3c886028eb89e05a97e4740f3b3ec4cc09e6c1d946a4c2"
+        },
+        {
+          "fold": 3,
+          "n": 34499,
+          "boundary_sha256": "14c2f2c6c7219e923fbd43187cf5753d063c3336883359db4b483ef28223e450",
+          "prediction_sha256": "a65dc82bd7aa0fd9fe335f165a66f906c92f870bf6757c7996aace80a0dd327f"
+        },
+        {
+          "fold": 4,
+          "n": 27060,
+          "boundary_sha256": "bc12731a3f2710021781544f8e91a25d0a229c42b4925bdb095b0c65d68be071",
+          "prediction_sha256": "01a1832e26128019e06b7078e6f20e3c93030ad04c86d08e038135f3ee257102"
+        }
+      ],
+      "knn_heterogeneity_disagreements_all_cells": 0,
+      "knn_heterogeneity_disagreements_boundary_cells": 0,
+      "archived_opposite_not_dominant_under_knn_recheck": 0,
+      "self_remaining_after_archived_knn_self_removal": 0,
+      "tied_dominant_neighborhoods": 2063
+    },
+    "Brain_Alzheimers": {
+      "n_retained": 44955,
+      "n_boundary": 9739,
+      "original_threshold": 0.875,
+      "exact_section_aggregate_match": true,
+      "source_inputs": [
+        {
+          "fold": 0,
+          "n": 8806,
+          "boundary_sha256": "833f1588f9b7966e71f8546acc743957e692cfba81cc231e59ae9b010c1a0dfe",
+          "prediction_sha256": "0b33d5f1a7372c6c23bf841e23aba743d8e54201006fdc33dc1af237262ac094"
+        },
+        {
+          "fold": 1,
+          "n": 10625,
+          "boundary_sha256": "d27eb0c2412f1d7b7e674b6f98887248f945d9f4681ad028df5146a3f0a03ff0",
+          "prediction_sha256": "ee5cd52b107e6e06f65d173cfb42acd45284a02cf7d3673153ba1051e2422ab3"
+        },
+        {
+          "fold": 2,
+          "n": 7679,
+          "boundary_sha256": "9b895bdb565e2b1082cd80f65d17a1c8d25efdf2a5d119b429f75739f193b33a",
+          "prediction_sha256": "0211d4274e1e26709e22a6ef47ca633fcb9e7c906772ebcdca088db3cd2e3043"
+        },
+        {
+          "fold": 3,
+          "n": 8406,
+          "boundary_sha256": "96502fba72e89310579e795a88ffedf6fc3ea28f64147d5ffc29201f565d6bf5",
+          "prediction_sha256": "f99786f2af7e53d6d8fb94f4787f8830058c3858cf99bf007515bd4552c04af1"
+        },
+        {
+          "fold": 4,
+          "n": 9439,
+          "boundary_sha256": "51a5a5831cbcc89dcbebba9163dd39192873d24ee2b9472dfdb343fcb19143cc",
+          "prediction_sha256": "83158d654db038b5663ea525f635d38f15965f6df0828a597e5918d043edde7b"
+        }
+      ],
+      "knn_heterogeneity_disagreements_all_cells": 0,
+      "knn_heterogeneity_disagreements_boundary_cells": 0,
+      "archived_opposite_not_dominant_under_knn_recheck": 0,
+      "self_remaining_after_archived_knn_self_removal": 0,
+      "tied_dominant_neighborhoods": 947
+    },
+    "Brain_Glioblastoma": {
+      "n_retained": 37134,
+      "n_boundary": 7997,
+      "original_threshold": 0.875,
+      "exact_section_aggregate_match": true,
+      "source_inputs": [
+        {
+          "fold": 0,
+          "n": 7427,
+          "boundary_sha256": "8cdfc12cef70eb94e04926d1a28deddfd3bd396eb1629fd2d54f0d51bbdef28e",
+          "prediction_sha256": "3d6c4dc9415c3e0074fbe84202eab6742df98b46419cb0e09fdd0b9d23f84d6e"
+        },
+        {
+          "fold": 1,
+          "n": 8256,
+          "boundary_sha256": "ab500ad329b17740b3a3709134d4a591ec777d6ea74e82e15612dac9570f5ad4",
+          "prediction_sha256": "308d4f7bd00f2d718370ae84d15e7c0377b0412b3685d2e29b51eccdc1602f08"
+        },
+        {
+          "fold": 2,
+          "n": 8968,
+          "boundary_sha256": "c459f4e98ad1382df189ff205cd1c584288555396c1e3fe6116ee6e67e806aa7",
+          "prediction_sha256": "66e83722db18f7bd12c5377a7418cf2dab4f9659aa598fff2d049fd8aa984810"
+        },
+        {
+          "fold": 3,
+          "n": 6312,
+          "boundary_sha256": "5f7b5826639d10d754f02321d5d1669508b7f5b834bc0000468d0f1c051dd99a",
+          "prediction_sha256": "06d01bafa9107af7ed69122c6ad8178b3571a6365568c34d9cfffb63464f7e45"
+        },
+        {
+          "fold": 4,
+          "n": 6171,
+          "boundary_sha256": "b5ba730a314247845440936d603f95c4f7fe8ea697c787dbf5178db20b92040d",
+          "prediction_sha256": "4c7103e45ad5df2614daba65fd38d3d5a328bda2bc48527b683fea7b8eae9a0c"
+        }
+      ],
+      "knn_heterogeneity_disagreements_all_cells": 0,
+      "knn_heterogeneity_disagreements_boundary_cells": 0,
+      "archived_opposite_not_dominant_under_knn_recheck": 0,
+      "self_remaining_after_archived_knn_self_removal": 0,
+      "tied_dominant_neighborhoods": 617
+    },
+    "Kidney": {
+      "n_retained": 56504,
+      "n_boundary": 14278,
+      "original_threshold": 0.75,
+      "exact_section_aggregate_match": true,
+      "source_inputs": [
+        {
+          "fold": 0,
+          "n": 12321,
+          "boundary_sha256": "772d4d2dcafbf84a8b5ab7b7516a04dcc27682b94099ad2314d56117af8988bc",
+          "prediction_sha256": "838a0be9155a8565392d8ddd9a11d4cf04bd9a7cebb59076e3bd863a4caf51cf"
+        },
+        {
+          "fold": 1,
+          "n": 12198,
+          "boundary_sha256": "62bfc8e90e3f28aa33304b60c873e059f65da71bb3b1ce151660ff6c336cc4b6",
+          "prediction_sha256": "eaa8d897ca43dd0486dec374220e5c907564011f486b318d36d66a734ab39ffc"
+        },
+        {
+          "fold": 2,
+          "n": 9075,
+          "boundary_sha256": "7c20c57b5006fc13cc031b0f5f5779a86d002c86ef824ebacd948c975aa3dfe1",
+          "prediction_sha256": "ce425707cab9ba706de97f840d30caaab039eb2fb9ed4fb3620fd02a8332eb4d"
+        },
+        {
+          "fold": 3,
+          "n": 10942,
+          "boundary_sha256": "afdb1b5241f2e6c6f01f770bc207abbbb2dc1d63165bb63df412be1ce8eeebc7",
+          "prediction_sha256": "c266378ad82f73b1bb75d5378cefb5ca3ae39454578b4e55aa385ed7275ae27c"
+        },
+        {
+          "fold": 4,
+          "n": 11968,
+          "boundary_sha256": "131cdd6c5c1c542beaa16e4b163ef14a5e55ad2d27e950dbccaf19fc085b0198",
+          "prediction_sha256": "f75af398b3af55b65688bec8910569f5bb7ae8e48f625e28de35a5881f383c65"
+        }
+      ],
+      "knn_heterogeneity_disagreements_all_cells": 0,
+      "knn_heterogeneity_disagreements_boundary_cells": 0,
+      "archived_opposite_not_dominant_under_knn_recheck": 0,
+      "self_remaining_after_archived_knn_self_removal": 0,
+      "tied_dominant_neighborhoods": 1306
+    },
+    "Pancreas": {
+      "n_retained": 140194,
+      "n_boundary": 34798,
+      "original_threshold": 0.75,
+      "exact_section_aggregate_match": true,
+      "source_inputs": [
+        {
+          "fold": 0,
+          "n": 25426,
+          "boundary_sha256": "b2a8cb79c1ccd9f3b84ca0448212c8fc47082e50b46d12bc361d56cda469e412",
+          "prediction_sha256": "9022995c6a2114f3a24bf140eb755e89622717b54d7874ca74a780d6c196858e"
+        },
+        {
+          "fold": 1,
+          "n": 34846,
+          "boundary_sha256": "e6f4b194de99cc606c304be1c30249da318903c1a4bacbc727577b982055390e",
+          "prediction_sha256": "8669dfe9d5d192941f8b5eb5385c6709c29553ecd7804bbe783a3ad6cb11da6a"
+        },
+        {
+          "fold": 2,
+          "n": 30733,
+          "boundary_sha256": "f0355d24dbc4c837eb6e6a822c422447a08511c12aa642e8552a779ddfe1e4f3",
+          "prediction_sha256": "a29100fa4ba57a09c9cbd6dc1cf47ff38adf6652a54cf5fe541a5199df383b83"
+        },
+        {
+          "fold": 3,
+          "n": 26777,
+          "boundary_sha256": "b4d7770c2c7b0ec384ac726bb9f79464ee76e29c329cddd6e2e2921961561b33",
+          "prediction_sha256": "50a39c5d15ae4a695ef1dce4134431640a4cc2e5682d4d71e76d1cd66af5904a"
+        },
+        {
+          "fold": 4,
+          "n": 22412,
+          "boundary_sha256": "58019a7ed199205ab149a262c7f1b0f8d310c2bfaa35fdfc1925bfd92d839ca5",
+          "prediction_sha256": "54dffa77bd87ce8a0605069641aff9c36e4217d04d172888a4175cebad6f0a5e"
+        }
+      ],
+      "knn_heterogeneity_disagreements_all_cells": 0,
+      "knn_heterogeneity_disagreements_boundary_cells": 0,
+      "archived_opposite_not_dominant_under_knn_recheck": 0,
+      "self_remaining_after_archived_knn_self_removal": 0,
+      "tied_dominant_neighborhoods": 3092
+    }
+  }
+}

@@ -5,7 +5,6 @@ import tarfile
 import gzip
 import torch
 from sklearn.preprocessing import LabelEncoder
-from sklearn.utils.class_weight import compute_class_weight
 from sklearn.decomposition import PCA
 from dataclasses import dataclass
 from config import *
@@ -16,7 +15,6 @@ class SpatialData:
     expr_pca: np.ndarray
     coords_norm: np.ndarray
     labels: torch.Tensor
-    class_weights: torch.Tensor
     cells_filtered: pd.DataFrame
     n_cells: int
     n_classes: int
@@ -31,7 +29,6 @@ class XeniumPreprocessor:
     expr_pca       : PCA expression (N,P)
     coords_norm    : normalised coordinates (N,2)
     labels         : LongTensor (N,)
-    class_weights  : Tensor (C,)
     cells_filtered : DataFrame
     n_cells
     n_classes
@@ -43,13 +40,12 @@ class XeniumPreprocessor:
         self.expr_pca = None
         self.coords_norm = None
         self.labels = None
-        self.class_weights = None
         self.cells_filtered = None
 
         self.n_cells = None
         self.n_classes = None
 
-    def load_data(self):
+    def load_data(self, *, compute_pca=True):
         print("Loading Xenium Dataset...")
 
         # 1. Read Files
@@ -63,9 +59,11 @@ class XeniumPreprocessor:
         anno_df["cell_id"] = (anno_df["cell_id"].astype(str).str.strip())
         adata.obs_names = (adata.obs_names.astype(str).str.strip())
 
-        self.cells_filtered = pd.merge(left=cells,right=anno_df[["cell_id", "cell_type"]],on="cell_id",how="inner")
-        keep_ids = self.cells_filtered["cell_id"].unique()
-        adata = adata[adata.obs_names.isin(keep_ids)]
+        self.cells_filtered = pd.merge(left=cells, right=anno_df[["cell_id", "cell_type"]], on="cell_id", how="inner", validate="one_to_one")
+        keep_ids = self.cells_filtered["cell_id"].tolist()
+        if not adata.obs_names.is_unique or not set(keep_ids).issubset(adata.obs_names):
+            raise ValueError("Annotated cell IDs are missing or duplicated in the expression matrix")
+        adata = adata[keep_ids]
         self.n_cells = len(self.cells_filtered)
 
         print(f"Original Cells : {len(cells)}")
@@ -76,10 +74,16 @@ class XeniumPreprocessor:
 
         # 3. Expression
         expr = adata.X.toarray()
-        expr_log = np.log1p(expr)
+        if np.issubdtype(expr.dtype, np.floating):
+            expr_log = np.log1p(expr, out=expr)
+        else:
+            expr_log = np.log1p(expr)
+        del expr
         expr_mean = expr_log.mean(axis=0)
         expr_std = expr_log.std(axis=0) + 1e-8
-        self.expr_norm = (expr_log - expr_mean) / expr_std
+        expr_log -= expr_mean
+        expr_log /= expr_std
+        self.expr_norm = expr_log
 
         # 4. Coordinate (standardisation instead of min-max normalisation)
         coords = self.cells_filtered[["x_centroid", "y_centroid"]].values
@@ -96,15 +100,14 @@ class XeniumPreprocessor:
         label_names = list(le.classes_)  # integer label -> cell type name
         self.n_classes = len(np.unique(self.labels.numpy()))
 
-        class_weights = compute_class_weight(class_weight="balanced",classes=np.unique(self.labels.numpy()),y=self.labels.numpy())
-        self.class_weights = torch.tensor(class_weights,dtype=torch.float32)
 
         # 6. PCA
-        print("\nRunning PCA...")
-        pca = PCA(n_components=PCA_DIM,random_state=SEED)
-        self.expr_pca = pca.fit_transform(self.expr_norm)
-
-        print(f"PCA Explained Variance = {pca.explained_variance_ratio_.sum():.4f}")
+        self.expr_pca = None
+        if compute_pca:
+            print("\nRunning PCA...")
+            pca = PCA(n_components=PCA_DIM, random_state=SEED)
+            self.expr_pca = pca.fit_transform(self.expr_norm)
+            print(f"PCA Explained Variance = {pca.explained_variance_ratio_.sum():.4f}")
         print("\nCell Type Distribution")
         print(self.cells_filtered["cell_type"].value_counts())
         print(f"\nNumber of Classes : {self.n_classes}")
@@ -116,7 +119,6 @@ class XeniumPreprocessor:
             expr_pca = self.expr_pca,
             coords_norm = self.coords_norm,
             labels = self.labels,
-            class_weights = self.class_weights,
             cells_filtered = self.cells_filtered,
             n_cells = self.n_cells,
             n_classes = self.n_classes,
@@ -143,7 +145,6 @@ class MERFISHPreprocessor:
         self.expr_pca = None
         self.coords_norm = None
         self.labels = None
-        self.class_weights = None
         self.cells_filtered = None
         self.n_cells = None
         self.n_classes = None
@@ -154,10 +155,10 @@ class MERFISHPreprocessor:
         with tarfile.open(self.tar_path, 'r') as tar:
             with tar.extractfile(f"{self.sample_prefix}_cell_metadata.csv.gz") as f_raw:
                 with gzip.open(f_raw, 'rt') as f:
-                    meta_df = pd.read_csv(f)
+                    meta_df = pd.read_csv(f, dtype={"EntityID": str})
             with tar.extractfile(f"{self.sample_prefix}_cell_by_gene.csv.gz") as f_raw:
                 with gzip.open(f_raw, 'rt') as f:
-                    expr_df = pd.read_csv(f)
+                    expr_df = pd.read_csv(f, dtype={"cell": str})
 
         # ========== 2. unify fields and align cell IDs ==========
         meta_df = meta_df.rename(columns={
@@ -200,7 +201,7 @@ class MERFISHPreprocessor:
         # ========== 5. label encoding ==========
         label_names = []
         if self.anno_file is not None:
-            anno_df = pd.read_csv(self.anno_file)
+            anno_df = pd.read_csv(self.anno_file, dtype={"cell_id": str})
             self.cells_filtered = pd.merge(self.cells_filtered, anno_df[["cell_id", "cell_type"]], on="cell_id", how="inner")
             # re-align the expression matrix
             expr_df = expr_df.set_index("cell_id").loc[self.cells_filtered["cell_id"]].reset_index()
@@ -215,17 +216,10 @@ class MERFISHPreprocessor:
             self.labels = torch.tensor(le.fit_transform(self.cells_filtered["cell_type"]), dtype=torch.long)
             label_names = list(le.classes_)
             self.n_classes = len(label_names)
-            class_weights = compute_class_weight(
-                class_weight="balanced",
-                classes=np.unique(self.labels.numpy()),
-                y=self.labels.numpy()
-            )
-            self.class_weights = torch.tensor(class_weights, dtype=torch.float32)
         else:
             # placeholder when no annotation is available, only to keep the pipeline runnable
             self.labels = torch.zeros(self.n_cells, dtype=torch.long)
             self.n_classes = 1
-            self.class_weights = torch.ones(1)
             label_names = ["unannotated"]
 
         # ========== 6. PCA ==========
@@ -250,7 +244,6 @@ class MERFISHPreprocessor:
             expr_pca = self.expr_pca,
             coords_norm = self.coords_norm,
             labels = self.labels,
-            class_weights = self.class_weights,
             cells_filtered = self.cells_filtered,
             n_cells = self.n_cells,
             n_classes = self.n_classes,

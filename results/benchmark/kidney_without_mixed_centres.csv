@@ -1,0 +1,2 @@
+n_boundary,baseline_errors,samnet_errors,corrected,new_errors,net_corrected,net_correction_pct,accuracy_delta_pp
+7895,663,641,271,249,22,3.3182503770739067,0.2786573780873971

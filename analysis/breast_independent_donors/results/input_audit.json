@@ -1,0 +1,79 @@
+{
+  "inputs": {
+    "B1_2": {
+      "accession": "GSM9509173",
+      "donor": "B1",
+      "segmented_cells": 141616,
+      "panel_genes": 280,
+      "counts_sha256": "45053d94d6fbee92bc7b8d3864ac61f3e4cfc2491b610952da65ff8a75a65fa8",
+      "coordinates_sha256": "affd8953ee4d40d194accac296258d03f0fdcb24b9b74efc037391377d3f9fbd",
+      "unique_matrix_barcodes_matching_coordinates": 141616,
+      "accepted_reference_labels": 111824,
+      "accepted_coverage": 0.789628290588634,
+      "strict_reference_labels": 76864,
+      "accepted_by_lineage": {
+        "B_lineage": 2932,
+        "Endothelial": 4594,
+        "Epithelial": 35436,
+        "Mesenchymal": 53099,
+        "Myeloid": 9086,
+        "T_NK": 6677
+      },
+      "boundaries": 10680,
+      "complete_neighbour_boundaries": 3132,
+      "boundary_by_lineage": {
+        "B_lineage": 720,
+        "Endothelial": 216,
+        "Epithelial": 2184,
+        "Mesenchymal": 3924,
+        "Myeloid": 2671,
+        "T_NK": 965
+      }
+    },
+    "B4": {
+      "accession": "GSM9509165",
+      "donor": "B4",
+      "segmented_cells": 38578,
+      "panel_genes": 280,
+      "counts_sha256": "28222a03207667e21e827a287ac214ab7fc6ab0549277c244945e46287754188",
+      "coordinates_sha256": "e59560b25533b9600101e39abdadf19e61fc3925f0cbc34b27956b155a3fc0af",
+      "unique_matrix_barcodes_matching_coordinates": 38578,
+      "accepted_reference_labels": 31478,
+      "accepted_coverage": 0.8159572813520659,
+      "strict_reference_labels": 23875,
+      "accepted_by_lineage": {
+        "B_lineage": 10,
+        "Endothelial": 2025,
+        "Epithelial": 8582,
+        "Mesenchymal": 13539,
+        "Myeloid": 6765,
+        "T_NK": 557
+      },
+      "boundaries": 4963,
+      "complete_neighbour_boundaries": 1902,
+      "boundary_by_lineage": {
+        "B_lineage": 3,
+        "Endothelial": 117,
+        "Epithelial": 511,
+        "Mesenchymal": 1597,
+        "Myeloid": 2595,
+        "T_NK": 140
+      }
+    }
+  },
+  "shared_ensembl_ids": 280,
+  "shared_ids_detected_in_both": 280,
+  "shared_ids_also_in_rep1_sample2": 280,
+  "reference": {
+    "reference": "GSE176078, six-donor reference used for external RNA validation",
+    "reference_sha256": "25ad72b23c6798c351e15502d01d9c528df2aef436f2f0713a63ee534bd7bd6d",
+    "reference_cells": 7065,
+    "reference_donors": 6,
+    "shared_expressed_reference_genes": 275,
+    "leave_one_reference_donor_out_accuracy": 0.9678697806086342,
+    "leave_one_reference_donor_out_macro_f1": 0.9563326399062925,
+    "method": "Panel-normalized donor-lineage mean profiles, Spearman correlation, 80th percentile across donors"
+  },
+  "note": "RNA reference labels reconstructed by the fixed RNA transfer rule. No model predictions or spatial coordinates enter label assignment.",
+  "boundary": "Valid central label and at least five valid neighbours in other compartments among the original eight nearest segmented cells."
+}

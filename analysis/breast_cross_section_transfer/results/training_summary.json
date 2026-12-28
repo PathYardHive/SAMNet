@@ -1,0 +1,52 @@
+{
+  "seed": 42,
+  "device": "CPU",
+  "torch": "2.1.0+cu121",
+  "dgl": "2.1.0",
+  "train_cells_rep1": 134166,
+  "validation_cells_rep1": 25881,
+  "rep1_validation_blocks": [
+    7,
+    17,
+    18,
+    24,
+    27,
+    29,
+    42,
+    44,
+    54,
+    63
+  ],
+  "target_inferred_cells": 142272,
+  "epochs_requested": 100,
+  "patience": 20,
+  "receiver_batch_size": 8192,
+  "source_classes": [
+    "B_Cell",
+    "Basal_Secretory",
+    "Basal_Tumor",
+    "CAF",
+    "CD4_T",
+    "CD8_NK",
+    "Endothelial",
+    "Luminal_Proliferating",
+    "Luminal_Tumor",
+    "Macrophage",
+    "Mast_Cell",
+    "Pericyte",
+    "Plasma_Cell",
+    "Treg"
+  ],
+  "models": {
+    "Baseline": {
+      "best_epoch": 79,
+      "last_epoch": 99,
+      "rep1_validation_macro_f1": 0.900168047406143
+    },
+    "SAMNet": {
+      "best_epoch": 92,
+      "last_epoch": 100,
+      "rep1_validation_macro_f1": 0.9063086969009835
+    }
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "dataset": "Lung",
+    "interface": "Tumor-Stroma",
+    "n_occupied_blocks": 50,
+    "reference_types": [
+      "CAF",
+      "Endothelial",
+      "Lung_Adenocarcinoma",
+      "Lung_Cancer_Proliferating",
+      "Vascular_Smooth_Muscle"
+    ],
+    "focal_n": 4565,
+    "other_n": 13179,
+    "weights": [
+      0.5051478641840088,
+      0.14786418400876233,
+      0.2611171960569551,
+      0.056955093099671415,
+      0.02891566265060241
+    ],
+    "focal_delta": 2.869660460021906,
+    "other_delta": 2.1987369130761603,
+    "contrast": 0.6709235469457457,
+    "ci": [
+      0.015154679481801436,
+      1.3744326569095429
+    ],
+    "valid_replicates": 5000,
+    "attempted_replicates": 5000,
+    "seed": 20261214,
+    "raw_ci": [
+      1.2425454886039506,
+      2.7576668690311767
+    ]
+  },
+  {
+    "dataset": "Breast_Sample2",
+    "interface": "Tumor-Immune",
+    "n_occupied_blocks": 64,
+    "reference_types": [
+      "Basal_Tumor",
+      "CD4_T",
+      "CD8_NK",
+      "Luminal_Tumor",
+      "Macrophage",
+      "Plasma_Cell"
+    ],
+    "focal_n": 2690,
+    "other_n": 6672,
+    "weights": [
+      0.2104089219330855,
+      0.041635687732342004,
+      0.08810408921933086,
+      0.21933085501858737,
+      0.35724907063197026,
+      0.08327137546468401
+    ],
+    "focal_delta": -0.5947955390334572,
+    "other_delta": 0.6494558272453962,
+    "contrast": -1.2442513662788532,
+    "ci": [
+      -1.9881769790386241,
+      -0.4564830367916643
+    ],
+    "valid_replicates": 5000,
+    "attempted_replicates": 5000,
+    "seed": 20261214,
+    "raw_ci": [
+      -2.3264477225394127,
+      -0.8182650219575793
+    ]
+  }
+]

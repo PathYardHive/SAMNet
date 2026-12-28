@@ -1,0 +1,8 @@
+Dataset,Total cells,Unassigned count,Unassigned ratio(%),Mixed count,Mixed ratio(%),Number of subtypes,Number of unique supertypes
+Alzheimer's brain,44955,0,0,0,0,9,4
+Glioblastoma brain,37134,0,0,0,0,9,5
+Breast Rep1,160047,0,0,0,0,14,3
+Breast Sample2,116763,0,0,0,0,12,4
+Kidney,56504,0,0,13609,24.09,11,4
+Lung,161894,0,0,0,0,13,4
+Pancreas,140194,0,0,0,0,14,5

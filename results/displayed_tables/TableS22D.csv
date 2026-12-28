@@ -1,0 +1,5 @@
+Transfer,Evaluation,Δ ACC contrast [95% interval] (pp),Δ Macro F1 contrast [95% interval] (pp),Δ Weighted F1 contrast [95% interval] (pp)
+B1 section 2 → B4,Six lineages,"+0.33 [+0.10, +0.62]","−2.10 [−6.56, +3.25]","+0.34 [+0.10, +0.62]"
+B1 section 2 → B4,Five lineages,"+0.33 [+0.10, +0.62]","+0.20 [−0.42, +0.78]","+0.34 [+0.12, +0.63]"
+Rep1 → Sample2,Six lineages,"+0.18 [−0.51, +0.78]","−0.33 [−0.91, +0.21]","+0.09 [−0.46, +0.60]"
+Rep1 → Sample2,Five lineages,"+0.18 [−0.52, +0.78]","−0.19 [−0.91, +0.45]","+0.10 [−0.45, +0.63]"

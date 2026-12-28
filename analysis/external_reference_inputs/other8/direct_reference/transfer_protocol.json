@@ -1,0 +1,26 @@
+{
+  "method": "Within-panel normalized external single-cell expression averaged per source sample and mapped lineage; Spearman correlation; class score 80th percentile across sample profiles; no fine-tuning",
+  "normalization_reference": "Each reference cell scaled to panel total 10000; average abundance per sample/lineage; rank across common genes",
+  "normalization_query": "Rank raw target counts across exactly the same common genes (library scalar does not affect ranks)",
+  "primary": {
+    "score": 0.2,
+    "margin": 0.05,
+    "detected_shared_genes": 10
+  },
+  "strict": {
+    "score": 0.3,
+    "margin": 0.1,
+    "detected_shared_genes": 10
+  },
+  "thresholds": "Heuristic and not calibrated error probabilities; chosen before direct-reference target scores",
+  "reference_assessment": "Leave an entire reference sample/group out; no target labels used; this is expression-reference internal validation, not biological truth",
+  "spatial_coordinates_used": false,
+  "query_clustering_or_majority_vote": false,
+  "target_labels_or_model_predictions_used": false,
+  "brain_neurons": "Reference only supports a neuronal program; does not distinguish GABAergic/glutamatergic",
+  "brain_glia": "Program labels do not establish non-malignancy in GBM",
+  "kidney_pancreas": "Immune subtypes merged; only broad lineages, no renal tumor or PDAC state validation",
+  "skin": "Metastatic melanoma reference lacks keratinocytes and healthy melanocytes; direct score is a disease-reference sensitivity analysis, not whole-skin truth",
+  "brain_glia_primary_resolution": "Glial_program: pooled astroglial/OPC/oligodendroglial; all 18 source OPCs belong to AB_S8, with zero leave-group-out recall. Fine-grained diagnostics retained.",
+  "report_scope": "Frozen annotated target cohort only; transferred RNA labels are not orthogonal truth."
+}

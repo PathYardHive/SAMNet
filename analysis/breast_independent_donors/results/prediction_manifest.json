@@ -1,0 +1,8 @@
+{
+  "target_accession": "GSM9509165",
+  "target_cells": 38578,
+  "target_count_matrix_sha256": "28222a03207667e21e827a287ac214ab7fc6ab0549277c244945e46287754188",
+  "source_scaler_sha256": "874950e7c969d6776264dd8dcc41949a0a9f8d685277d1c74937daa9a529a308",
+  "frozen_predictions_sha256": "5b6f83d201c37118fad8708f6c2f6099410da86fc351aae8b8756bb44c63eb4c",
+  "target_labels_used_in_fit_or_inference": false
+}

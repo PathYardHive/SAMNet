@@ -1,0 +1,13 @@
+reference_fine,reference_lineage,cells
+Adipocyte,Adipocyte,340
+B_Cell,B_lineage,1769
+Basal_Tumor,Epithelial,10405
+CAF,Fibroblast,17098
+CD4_T,T_NK,16146
+CD8_NK,T_NK,11672
+Dendritic_Cell,Myeloid,3701
+Endothelial,Endothelial,14089
+Luminal_Tumor,Epithelial,17062
+Macrophage,Myeloid,19490
+Mast_Cell,Mast,802
+Plasma_Cell,B_lineage,4189

@@ -1,0 +1,30 @@
+{
+  "main_threshold_pct": 1.0,
+  "reference_share_denominator": "all retained reference-labelled cells in the relevant section",
+  "boundary_from": "boundary error analysis reference-defined Table S5/S14 boundary cells, held-out main-grid predictions",
+  "boundary_source_sha256": "e3a52fa8c19f3b462363636653b9036334c240256bd358f006ede7dd2e38af50",
+  "boundary_thresholds": {
+    "Breast_Rep1": 0.625,
+    "Breast_Sample2": 0.625,
+    "Lung": 0.625,
+    "Brain_Alzheimers": 0.875,
+    "Brain_Glioblastoma": 0.875,
+    "Kidney": 0.75,
+    "Pancreas": 0.75
+  },
+  "scored_cells": {
+    "Brain_Alzheimers": 44955,
+    "Brain_Glioblastoma": 37134,
+    "Breast_Rep1": 160047,
+    "Breast_Sample2": 116763,
+    "Kidney": 56504,
+    "Lung": 161894,
+    "MERFISH_Lung": 58919,
+    "Pancreas": 140194,
+    "Skin": 99764
+  },
+  "whole_section_only": [
+    "MERFISH_Lung",
+    "Skin"
+  ]
+}

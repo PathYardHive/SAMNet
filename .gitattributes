@@ -1,18 +1,21 @@
-# Normalise all line endings to LF (the project targets Linux)
 * text=auto eol=lf
-
-# Binary files: no line-ending conversion
+LICENSE text eol=lf
+SHA256SUMS text eol=lf
+RELEASE_ASSET_SHA256SUMS text eol=lf
+*.cff text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
 *.png binary
-*.jpg binary
-*.jpeg binary
 *.pdf binary
 *.gz binary
 *.npz binary
+*.npy binary
 *.pth binary
-*.ckpt binary
-
-# Python / Markdown / configuration
-*.py text eol=lf
-*.md text eol=lf
-*.txt text eol=lf
-*.csv text eol=lf
+*.pt binary
+*.xlsx binary
+*.zip binary
+*.h5 binary

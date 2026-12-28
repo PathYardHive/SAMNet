@@ -9,7 +9,7 @@ if str(current_dir) not in sys.path:
 
 import os
 import torch
-from loss import CellTypeLoss
+from loss import CellTypeLoss, training_fold_weights
 from evaluate import sklearn_metrics
 from config import *
 import time
@@ -21,15 +21,13 @@ class Trainer:
     MSNet Trainer
     Pipeline: Train-->Validation-->Save Best Model-->Early Stopping
     """
-    def __init__(self, model, graph, optimizer, scheduler, class_weights, device=DEVICE, save_path=SAVE_PATH):
+    def __init__(self, model, graph, optimizer, device=DEVICE, save_path=SAVE_PATH):
         self.model = model.to(device)
         self.graph = graph
         self.device = device
         self.optimizer = optimizer
-        self.scheduler = scheduler
         self.save_path = save_path
         # Loss
-        self.criterion = CellTypeLoss(class_weights.to(device))
         # Graph
         self.g1 = graph.g1.to(device)
         # Data
@@ -38,11 +36,13 @@ class Trainer:
         self.train_mask = graph.train_mask.to(device)
         self.val_mask = graph.val_mask.to(device)
         self.test_mask = graph.test_mask.to(device)
+        self.class_weights = training_fold_weights(self.labels, self.train_mask, graph.n_classes)
+        self.criterion = CellTypeLoss(self.class_weights)
         # Best Metrics
         self.best_epoch = 0
         self.patience_counter = 0
         self.best_val_acc = 0.0
-        self.best_val_macro_f1 = 0.0
+        self.best_val_macro_f1 = float("-inf")
         self.best_val_weighted_f1 = 0.0
         self.final_test_metrics = None
 
@@ -113,7 +113,7 @@ class Trainer:
     def load_checkpoint(self):
         if os.path.exists(self.save_path):
             self.model.load_state_dict(
-                torch.load(self.save_path,map_location=self.device))
+                torch.load(self.save_path,map_location=self.device,weights_only=True))
             print("Checkpoint Loaded.")
         else:
             print("Checkpoint Not Found.")

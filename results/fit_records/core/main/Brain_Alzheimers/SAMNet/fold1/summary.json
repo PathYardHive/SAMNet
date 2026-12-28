@@ -1,0 +1,111 @@
+{
+  "dataset": "Brain_Alzheimers",
+  "model": "SAMNet",
+  "fold": 1,
+  "policy": "train_only",
+  "seed": 42,
+  "initial_model_sha256": "980e70274b75672fc4a66006c0c25e8a657db741b018abe15214a4c618dffb64",
+  "graph_nodes": 44955,
+  "graph_edges": 404595,
+  "epochs_limit": 100,
+  "validation_patience": 50,
+  "lr": 0.005,
+  "weight_decay": 0.0001,
+  "clip_norm": 5.0,
+  "schedule": "constant",
+  "class_weights": [
+    0.9759158643917009,
+    1.951273743726574,
+    1.2324946831989085,
+    1.131557618626584,
+    2.141014917050049,
+    0.471378146101903,
+    3.573589296102385,
+    0.37155991048206616,
+    4.806729264475743
+  ],
+  "class_names": [
+    "Astrocyte",
+    "Endothelial",
+    "Lymphocyte_TNK",
+    "Microglia_Activated",
+    "Neuron_GABAergic",
+    "Neuron_Glutamatergic",
+    "OPC",
+    "Oligodendrocyte",
+    "Pericyte_Vascular_Mural"
+  ],
+  "class_counts": {
+    "Astrocyte": 3497,
+    "Endothelial": 1749,
+    "Lymphocyte_TNK": 2769,
+    "Microglia_Activated": 3016,
+    "Neuron_GABAergic": 1594,
+    "Neuron_Glutamatergic": 7240,
+    "OPC": 955,
+    "Oligodendrocyte": 9185,
+    "Pericyte_Vascular_Mural": 710
+  },
+  "split_counts": {
+    "train": 30715,
+    "val": 3615,
+    "test": 10625
+  },
+  "split_class_counts": {
+    "train": [
+      3497,
+      1749,
+      2769,
+      3016,
+      1594,
+      7240,
+      955,
+      9185,
+      710
+    ],
+    "val": [
+      239,
+      160,
+      287,
+      375,
+      184,
+      479,
+      119,
+      1716,
+      56
+    ],
+    "test": [
+      892,
+      567,
+      917,
+      1272,
+      527,
+      2222,
+      305,
+      3692,
+      231
+    ]
+  },
+  "source_split_sha256": "7db68b6321e20224ac3031fe66d78eec3c4e32ca3084ba1b411fb9d67a651534",
+  "device": "cpu",
+  "torch": "2.1.0+cu121",
+  "dgl": "2.1.0",
+  "threads": 4,
+  "batch_size": 8192,
+  "aggregation_kernel": "index_add",
+  "compact_node_projection": true,
+  "best_validation_macro_f1": 0.897341182614104,
+  "best_epoch": 98,
+  "last_epoch": 99,
+  "elapsed_seconds": 176.869213876,
+  "test_metrics": {
+    "acc": 0.9089882352941177,
+    "macro_f1": 0.8890667432638385,
+    "weighted_f1": 0.9097376871694436
+  },
+  "checkpoint_sha256": "a6d7df1d4848ffa12c557afacb0da756699d83b55f7106f0ca8fb0b103a37666",
+  "prediction_sha256": "4d87c23b7bb1524dc31c6908979e7d3b4c79d83839178dd5a93ddf67410ee0bd",
+  "checkpoint_member": "Brain_Alzheimers/checkpoint_sgmp_G_fold1.pth",
+  "training_history": "results/fit_records/core/main/Brain_Alzheimers/SAMNet/fold1/training.csv",
+  "prediction_file": "results/predictions/Brain_Alzheimers/fold1.csv.gz"
+}

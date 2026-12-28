@@ -1,0 +1,46 @@
+Dataset,Tissue,Platform,fold,SAMNetVsBaseline,SAMNetVsGAT,SAMNetVsGraphSAGE,SAMNetVsscDeepSort
+Breast Rep1,Breast,Xenium,0,***,***,***,***
+Breast Rep1,Breast,Xenium,1,***,***,***,***
+Breast Rep1,Breast,Xenium,2,***,***,***,***
+Breast Rep1,Breast,Xenium,3,***,***,***,***
+Breast Rep1,Breast,Xenium,4,***,***,***,***
+Breast Sample2,Breast,Xenium,0,***,***,***,ns
+Breast Sample2,Breast,Xenium,1,***,***,***,ns
+Breast Sample2,Breast,Xenium,2,***,***,***,**
+Breast Sample2,Breast,Xenium,3,***,***,***,ns
+Breast Sample2,Breast,Xenium,4,***,***,***,***
+Lung,Lung,Xenium,0,***,***,***,ns
+Lung,Lung,Xenium,1,***,***,***,ns
+Lung,Lung,Xenium,2,***,***,***,***
+Lung,Lung,Xenium,3,***,***,***,***
+Lung,Lung,Xenium,4,***,***,***,ns
+Alzheimer's brain,Brain,Xenium,0,***,***,***,***
+Alzheimer's brain,Brain,Xenium,1,***,***,***,***
+Alzheimer's brain,Brain,Xenium,2,***,***,***,***
+Alzheimer's brain,Brain,Xenium,3,***,***,***,***
+Alzheimer's brain,Brain,Xenium,4,***,***,***,***
+Glioblastoma brain,Brain,Xenium,0,***,***,***,ns
+Glioblastoma brain,Brain,Xenium,1,***,***,***,ns
+Glioblastoma brain,Brain,Xenium,2,***,***,***,ns
+Glioblastoma brain,Brain,Xenium,3,ns,***,***,ns
+Glioblastoma brain,Brain,Xenium,4,*,***,***,*
+Kidney,Kidney,Xenium,0,***,***,***,***
+Kidney,Kidney,Xenium,1,***,***,***,***
+Kidney,Kidney,Xenium,2,***,***,***,ns
+Kidney,Kidney,Xenium,3,***,***,***,ns
+Kidney,Kidney,Xenium,4,***,***,***,ns
+Pancreas,Pancreas,Xenium,0,***,***,***,***
+Pancreas,Pancreas,Xenium,1,***,***,***,***
+Pancreas,Pancreas,Xenium,2,***,***,***,***
+Pancreas,Pancreas,Xenium,3,***,***,***,***
+Pancreas,Pancreas,Xenium,4,***,***,***,**
+MERFISH Lung,Lung,MERFISH,0,ns,ns,***,ns
+MERFISH Lung,Lung,MERFISH,1,ns,ns,***,ns
+MERFISH Lung,Lung,MERFISH,2,***,**,***,ns
+MERFISH Lung,Lung,MERFISH,3,***,**,***,***
+MERFISH Lung,Lung,MERFISH,4,*,ns,***,ns
+Skin,Skin,Xenium,0,**,ns,***,***
+Skin,Skin,Xenium,1,***,*,***,ns
+Skin,Skin,Xenium,2,***,ns,***,ns
+Skin,Skin,Xenium,3,***,ns,ns,ns
+Skin,Skin,Xenium,4,ns,*,**,***

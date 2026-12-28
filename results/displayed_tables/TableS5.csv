@@ -1,0 +1,83 @@
+Dataset,Cell type,Cell count,Fraction(%),Supertype
+Alzheimer's brain,Oligodendrocyte,14593,32.46,Glial
+Alzheimer's brain,Neuron_Glutamatergic,9941,22.11,Neuron
+Alzheimer's brain,Microglia_Activated,4663,10.37,Immune
+Alzheimer's brain,Astrocyte,4628,10.29,Glial
+Alzheimer's brain,Lymphocyte_TNK,3973,8.84,Immune
+Alzheimer's brain,Endothelial,2476,5.51,Vascular
+Alzheimer's brain,Neuron_GABAergic,2305,5.13,Neuron
+Alzheimer's brain,OPC,1379,3.07,Glial
+Alzheimer's brain,Pericyte_Vascular_Mural,997,2.22,Vascular
+Glioblastoma brain,Neuron_Glutamatergic,9240,24.88,Neuron
+Glioblastoma brain,Oligodendrocyte,9063,24.41,Glial
+Glioblastoma brain,Astrocyte_Reactive,5295,14.26,Glial
+Glioblastoma brain,Microglia_Activated,5224,14.07,Immune
+Glioblastoma brain,Endothelial,2731,7.35,Vascular
+Glioblastoma brain,OPC,2035,5.48,Glial
+Glioblastoma brain,Neuron_GABAergic,1748,4.71,Neuron
+Glioblastoma brain,Fibroblast,1415,3.81,Stroma
+Glioblastoma brain,CD8_NK,383,1.03,Immune
+Breast Rep1,Luminal_Tumor,45735,28.58,Tumor
+Breast Rep1,CAF,20259,12.66,Stroma
+Breast Rep1,Macrophage,18332,11.45,Immune
+Breast Rep1,CD4_T,13948,8.71,Immune
+Breast Rep1,Basal_Tumor,11005,6.88,Tumor
+Breast Rep1,CD8_NK,9726,6.08,Immune
+Breast Rep1,Luminal_Proliferating,8701,5.44,Tumor
+Breast Rep1,Endothelial,7255,4.53,Stroma
+Breast Rep1,Treg,5777,3.61,Immune
+Breast Rep1,Pericyte,5726,3.58,Stroma
+Breast Rep1,Plasma_Cell,4790,2.99,Immune
+Breast Rep1,B_Cell,4687,2.93,Immune
+Breast Rep1,Basal_Secretory,3706,2.32,Tumor
+Breast Rep1,Mast_Cell,400,0.25,Immune
+Breast Sample2,Macrophage,19490,16.69,Immune
+Breast Sample2,CAF,17098,14.64,Stroma
+Breast Sample2,Luminal_Tumor,17062,14.61,Tumor
+Breast Sample2,CD4_T,16146,13.83,Immune
+Breast Sample2,Endothelial,14089,12.07,Stroma
+Breast Sample2,CD8_NK,11672,10,Immune
+Breast Sample2,Basal_Tumor,10405,8.91,Tumor
+Breast Sample2,Plasma_Cell,4189,3.59,Immune
+Breast Sample2,Dendritic_Cell,3701,3.17,Immune
+Breast Sample2,B_Cell,1769,1.52,Immune
+Breast Sample2,Mast_Cell,802,0.69,Immune
+Breast Sample2,Adipocyte,340,0.29,Adipocyte
+Kidney,Mixed_Cell,13609,24.09,Mixed
+Kidney,Macrophage,9356,16.56,Immune
+Kidney,CD8_T,8654,15.32,Immune
+Kidney,CD4_T,7219,12.78,Immune
+Kidney,Vascular_Smooth_Muscle,4944,8.75,Stroma
+Kidney,Fibroblast,3651,6.46,Stroma
+Kidney,Mesangial_Cell,3492,6.18,Stroma
+Kidney,Endothelial,2623,4.64,Vascular
+Kidney,Plasma_Cell,1270,2.25,Immune
+Kidney,Pericyte,1234,2.18,Stroma
+Kidney,Mast_Cell,452,0.8,Immune
+Lung,Lung_Adenocarcinoma,57670,35.62,Tumor
+Lung,Lung_Cancer_Proliferating,21651,13.37,Tumor
+Lung,CD4_T,19634,12.13,Immune
+Lung,Macrophage,16912,10.45,Immune
+Lung,CAF,16493,10.19,Stroma
+Lung,Endothelial,8749,5.4,Stroma
+Lung,Bronchial_Epithelium,4921,3.04,Epithelial
+Lung,Vascular_Smooth_Muscle,3500,2.16,Stroma
+Lung,Plasma_Cell,3318,2.05,Immune
+Lung,Dendritic_Cell,2783,1.72,Immune
+Lung,B_Cell,2233,1.38,Immune
+Lung,Alveolar_Epithelium,2188,1.35,Epithelial
+Lung,Mast_Cell,1842,1.14,Immune
+Pancreas,Epithelial,34335,24.49,Epithelial
+Pancreas,Endothelial,25469,18.17,Vascular
+Pancreas,Fibroblast,23345,16.65,Stroma
+Pancreas,Macrophage,13380,9.54,Immune
+Pancreas,T_cell,11840,8.45,Immune
+Pancreas,Monocyte,7220,5.15,Immune
+Pancreas,Cycling Epithelial,5450,3.89,Epithelial
+Pancreas,Epithelial_Tumor,4988,3.56,Tumor
+Pancreas,Endocrine_Cell,3726,2.66,Epithelial
+Pancreas,Secretory_Epithelial,3021,2.15,Epithelial
+Pancreas,Smooth_Muscle_Perivascular,2492,1.78,Stroma
+Pancreas,Mast_Cell,1981,1.41,Immune
+Pancreas,Cycling_Epithelial_Tumor,1758,1.25,Tumor
+Pancreas,Plasma_Cell,1189,0.85,Immune

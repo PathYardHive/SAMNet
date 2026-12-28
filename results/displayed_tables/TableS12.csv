@@ -1,0 +1,10 @@
+Dataset,Scoring subset,Test N,Baseline Macro F1,SAMNet Macro F1,Δ Macro F1 (pp)
+Kidney,All retained cells,"56,504",0.8864,0.9090,+2.27
+Kidney,Excluding Mixed_Cell,"42,895",0.9313,0.9359,+0.46
+Skin,All retained cells,"99,764",0.8195,0.8466,+2.71
+Skin,Excluding Mixed_Cell,"98,716",0.8592,0.8740,+1.48
+MERFISH Lung,All retained cells,"58,919",0.8255,0.8315,+0.60
+MERFISH Lung,Excluding Unassigned,"58,197",0.8347,0.8410,+0.64
+MERFISH Lung,High confidence,"48,167",0.8546,0.8612,+0.67
+MERFISH Lung,Moderate confidence,"10,030",0.8535,0.8374,−1.61
+MERFISH Lung,Low confidence,722,0.9327,0.9303,−0.25

@@ -1,0 +1,34 @@
+{
+  "best_epoch": 86,
+  "last_epoch": 100,
+  "b1_2_validation_macro_f1": 0.9842189500553493,
+  "seed": 42,
+  "torch": "2.1.0+cu121",
+  "dgl": "2.1.0",
+  "training_cells": 96809,
+  "validation_cells": 15015,
+  "validation_blocks": [
+    9,
+    38,
+    43,
+    46,
+    58,
+    59,
+    61
+  ],
+  "input_genes": 280,
+  "classes": [
+    "B_lineage",
+    "Endothelial",
+    "Epithelial",
+    "Mesenchymal",
+    "Myeloid",
+    "T_NK"
+  ],
+  "max_epochs": 100,
+  "patience": 20,
+  "receiver_batch_size": 8192,
+  "source_reference_sha256": "44dc2faac1b8decfe1feb9dc3e50d85ed33e581d7e43bd6b555b921ca6221dc6",
+  "source_scaler_sha256": "874950e7c969d6776264dd8dcc41949a0a9f8d685277d1c74937daa9a529a308",
+  "checkpoint_sha256": "62853b8df0653ed9e404bd7281ef76812bf676ea90139b1a99912833c5602871"
+}

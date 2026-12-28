@@ -1,0 +1,7 @@
+Reference labels,Rare-class cut,Boundarycommon,Boundaryrare,Non-boundarycommon,Non-boundaryrare
+All reference labels,0.5%,"+3,115",−7,"+9,210",+0
+All reference labels,1%,"+3,133",−25,"+9,239",−29
+All reference labels,2%,"+3,302",−194,"+9,397",−187
+Exclude Mixed_Cell and Unassigned,0.5%,"+2,625",−7,"+8,648",+0
+Exclude Mixed_Cell and Unassigned,1%,"+2,643",−25,"+8,677",−29
+Exclude Mixed_Cell and Unassigned,2%,"+2,812",−194,"+8,835",−187

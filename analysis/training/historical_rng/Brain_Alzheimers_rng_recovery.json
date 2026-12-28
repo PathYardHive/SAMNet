@@ -1,0 +1,35 @@
+[
+  {
+    "fold": 0,
+    "init_sha256": "fadc2d5466e1bdcc6fe964c84a9c4d560044b4f01e4bdf198d62a03448bc098e",
+    "unused_parameter_sha256": "98e08387ddbe707fd4dc614863d8d532e686c01a1b99447c71461d02f490fdcf",
+    "dropout_calls_to_next_fold": 300,
+    "inferred_epochs_previous_fold": 100
+  },
+  {
+    "fold": 1,
+    "init_sha256": "980e70274b75672fc4a66006c0c25e8a657db741b018abe15214a4c618dffb64",
+    "unused_parameter_sha256": "376eeaf2654f8c61636e345c8d65368d2757ea27f1b258888519911e7da36064",
+    "dropout_calls_to_next_fold": 300,
+    "inferred_epochs_previous_fold": 100
+  },
+  {
+    "fold": 2,
+    "init_sha256": "c290496630169e15f1d0de486dc2bdcabf580b3f8b9f108f3a21c7100006937a",
+    "unused_parameter_sha256": "23486aa0e502765f8bb7b90be17c042dbcbe6fb901a814663ee4bdc8446ad603",
+    "dropout_calls_to_next_fold": 300,
+    "inferred_epochs_previous_fold": 100
+  },
+  {
+    "fold": 3,
+    "init_sha256": "9bf27dd6d83ba4472716d30f3d4069bffac83bef036ca1f24da9f721488f1e05",
+    "unused_parameter_sha256": "f235f567164d2ffa4620442362efd14b1d8e50440688cdd750a4a221338b1df6",
+    "dropout_calls_to_next_fold": 300,
+    "inferred_epochs_previous_fold": 100
+  },
+  {
+    "fold": 4,
+    "init_sha256": "454e8a0b358d6643cc7647a193c2cc782da797637cc91e098c3480db1b951f3a",
+    "unused_parameter_sha256": "233e101653834acdfcbcef14225736c2ff5fbfb14979dd4d3bbd82c335fd63f2"
+  }
+]

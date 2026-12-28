@@ -1,0 +1,10 @@
+Dataset,External reference,Reference nature / scope,Fixed scoring vocabulary,Accepted n / coverage (%),Boundary n
+Breast Rep1,Janesick et al.; Zenodo 10076046,Published matched scFFPE transfer; same specimen.,"B lineage, Endothelial, Epithelial, Fibroblast, Mast, Myeloid, Perivascular, T NK","154,732 / 96.68","22,756"
+Breast Sample2,GSE176078,Breast-cancer scRNA (six donors); mast/adipocytes excluded.,"B lineage, Endothelial, Epithelial, Mesenchymal, Myeloid, T NK","78,276 / 67.04","4,399"
+Lung,GSE131907,Lung adenocarcinoma and non-tumour lung; epithelial groups pooled.,"B lineage, Endothelial, Epithelial, Mast, Mesenchymal, Myeloid, T NK","106,732 / 65.93","3,175"
+Alzheimer's brain,GSE67835,Adult cortex (epilepsy); no AD-matched labels.,"Endothelial, Glial program, Myeloid, Neuronal program","18,916 / 42.08",344
+Glioblastoma brain,GSE67835,Adult cortex (epilepsy); no GBM state labels.,"Endothelial, Glial program, Myeloid, Neuronal program","31,530 / 84.91","7,507"
+Kidney,GSE159115,Non-malignant kidney; pooled immune; no matched cancer.,"Endothelial, Epithelial, Immune, Mesenchymal","32,184 / 56.96",477
+Pancreas,GSE84133,Adult pancreas; no PDAC/cycling-state validation.,"Endothelial, Epithelial, Immune, Mesenchymal, Schwann program","55,480 / 39.57",595
+Skin,GSE72056,Metastatic melanoma; mainly melanocytic; no keratinocytes.,"Endothelial, Melanocytic program, Mesenchymal, Myeloid, T NK","43,399 / 43.50",330
+MERFISH Lung,GSE131907,Cross-platform lung scRNA → MERFISH; low coverage.,"B lineage, Endothelial, Epithelial, Mast, Mesenchymal, Myeloid, T NK","9,135 / 15.50",69

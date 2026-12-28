@@ -1,0 +1,34 @@
+{
+  "dataset": "Breast_Rep1",
+  "device": "cpu",
+  "eligible_k": [
+    4,
+    8,
+    12,
+    16
+  ],
+  "cells": 160047,
+  "folds": [
+    {
+      "fold": 0,
+      "n_test": 30174
+    },
+    {
+      "fold": 1,
+      "n_test": 33919
+    },
+    {
+      "fold": 2,
+      "n_test": 30416
+    },
+    {
+      "fold": 3,
+      "n_test": 29535
+    },
+    {
+      "fold": 4,
+      "n_test": 36003
+    }
+  ],
+  "source": "Table 1 train-only baseline"
+}

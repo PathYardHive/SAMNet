@@ -20,7 +20,6 @@ class SpatialGraph:
     node_feature: torch.Tensor
     # Label
     labels: torch.Tensor
-    class_weights: torch.Tensor
     # label_names: list
     coords: torch.Tensor
 
@@ -130,7 +129,7 @@ class SpatialGraphBuilder:
         distance = torch.norm(delta, p=2, dim=1, keepdim=True)
         edge_geometry = torch.cat([delta, distance], dim=1)
         if ABLATED_GEOMETRY:
-            mode = "noise"
+            mode = GEOMETRY_PERTURBATION
             if mode == "shuffle":
                 edge_geometry = edge_geometry[torch.randperm(edge_geometry.size(0))]
             elif mode == "noise":
@@ -187,7 +186,6 @@ class SpatialGraphBuilder:
             coords=torch.FloatTensor(coords),
             labels=self.dataset.labels,
             # label_names=self.dataset.label_names,
-            class_weights=self.dataset.class_weights,
             train_idx=train_idx,
             val_idx=val_idx,
             test_idx=test_idx,

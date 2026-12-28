@@ -1,0 +1,35 @@
+{
+  "dataset": "Skin",
+  "device": "cpu",
+  "eligible_k": [
+    4,
+    8,
+    12,
+    16,
+    24
+  ],
+  "cells": 99764,
+  "folds": [
+    {
+      "fold": 0,
+      "n_test": 26642
+    },
+    {
+      "fold": 1,
+      "n_test": 28915
+    },
+    {
+      "fold": 2,
+      "n_test": 17164
+    },
+    {
+      "fold": 3,
+      "n_test": 10572
+    },
+    {
+      "fold": 4,
+      "n_test": 16471
+    }
+  ],
+  "source": "Table 1 train-only baseline"
+}

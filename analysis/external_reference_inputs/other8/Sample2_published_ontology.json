@@ -1,0 +1,40 @@
+{
+  "original": {
+    "Adipocyte": "Adipocyte",
+    "B_Cell": "B_lineage",
+    "Basal_Tumor": "Epithelial",
+    "CAF": "Mesenchymal",
+    "CD4_T": "T_NK",
+    "CD8_NK": "T_NK",
+    "Dendritic_Cell": "Myeloid",
+    "Endothelial": "Endothelial",
+    "Luminal_Tumor": "Epithelial",
+    "Macrophage": "Myeloid",
+    "Mast_Cell": "Mast",
+    "Plasma_Cell": "B_lineage"
+  },
+  "published": {
+    "TRAC+ Cells": "T_NK",
+    "Stromal Normal": "Mesenchymal",
+    "Tumor": "Epithelial",
+    "Endothelial": "Endothelial",
+    "Tumor Associated Stromal": "Mesenchymal",
+    "ITGAX+ Macrophage": "Myeloid",
+    "DST+ Myoepithelial": "Epithelial",
+    "CD163+ Macrophage": "Myeloid",
+    "B Cells": "B_lineage",
+    "ESR1+ Epithelial": "Epithelial",
+    "PIGR+ Epithelial": "Epithelial",
+    "CTLA4+ T Cells": "T_NK",
+    "Plasma Cells": "B_lineage",
+    "Plasmacytoid Dendritic": "Myeloid",
+    "Mast Cells": "Mast",
+    "Not Plotted": "Unknown",
+    "CD83+ Macrophage": "Myeloid",
+    "Transitional Cells": "Unknown",
+    "Adipocytes": "Adipocyte",
+    "OPRPN+ Epithelial": "Epithelial"
+  },
+  "source": "Cell_Barcode_Type_Matrices.xlsx: Xenium Fig 6 (unsupervised)",
+  "scope": "Same Xenium data, external authors clustering/marker labels. Not scRNA-derived independent truth. The extent of any prior use of these labels by the annotator is unknown."
+}

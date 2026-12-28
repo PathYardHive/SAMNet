@@ -1,0 +1,55 @@
+{
+  "rep1_genes": 313,
+  "sample2_genes": 288,
+  "shared_gene_ids": 280,
+  "shared_gene_ids_with_equal_symbol": 280,
+  "shared_gene_ids_detected_in_both": 280,
+  "rep1_raw_cells": 167780,
+  "sample2_raw_cells": 142272,
+  "rep1_annotated_cells": 160047,
+  "rep1_label_counts": {
+    "Luminal_Tumor": 45735,
+    "CAF": 20259,
+    "Macrophage": 18332,
+    "CD4_T": 13948,
+    "Basal_Tumor": 11005,
+    "CD8_NK": 9726,
+    "Luminal_Proliferating": 8701,
+    "Endothelial": 7255,
+    "Treg": 5777,
+    "Pericyte": 5726,
+    "Plasma_Cell": 4790,
+    "B_Cell": 4687,
+    "Basal_Secretory": 3706,
+    "Mast_Cell": 400
+  },
+  "declared_shared_fine_classes": [
+    "B_Cell",
+    "Basal_Tumor",
+    "CAF",
+    "CD4_T",
+    "CD8_NK",
+    "Endothelial",
+    "Luminal_Tumor",
+    "Macrophage",
+    "Mast_Cell",
+    "Plasma_Cell"
+  ],
+  "declared_shared_lineages": [
+    "B_lineage",
+    "Endothelial",
+    "Epithelial",
+    "Fibroblast",
+    "Mast",
+    "Myeloid",
+    "T_NK"
+  ],
+  "rep1_input_sha256": {
+    "cell_feature_matrix.h5": "681e1c1dfce0e517aa63a43dcdbe25df3de81498a3684f4168c9a8e166a48404",
+    "cells.csv.gz": "8fc6f2b4c000c42ca97a1bb904a8d7608b33fa69ff86b1be0291016acbc2649c"
+  },
+  "sample2_input_sha256": {
+    "cell_feature_matrix.h5": "1d44e3bd0a13cf08421dbb367831e5e73e27a210e8db2dc44f23285b05e37672",
+    "cells.csv.gz": "d596d5231c1a2ece4df3bb9ebb941de841ada6779e4a4ca384c601e2a62a5d4c"
+  }
+}

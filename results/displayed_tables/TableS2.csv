@@ -1,0 +1,58 @@
+Symbol,Meaning,Dimension / Value
+N,Total number of cells,"Scalar, positive integer"
+G,Total number of genes,"Scalar, positive integer"
+C,Number of cell type classes,"Scalar, positive integer"
+X,Gene expression matrix after log1p and gene-wise standardisation,X∈RN×G
+P,Matrix of 2D spatial coordinates,P∈RN×2
+"pi, Δpij",Cell i position; destination-minus-source displacement,"pi∈R2, Δpij=pi-pj"
+"G=(V,E)",Directed KNN graph; V and E are node and edge sets,Graph object
+K,KNN query size (self index retained if returned),K=8 in the main benchmark
+eij∈E,Directed graph edge from source j to destination i,Edge index
+∆xij,Destination x coordinate minus source x coordinate,Scalar
+∆yij,Destination y coordinate minus source y coordinate,Scalar
+dij,"Euclidean distance between cells i and j, dij=‖pi-pj‖2","Scalar, dij≥0"
+"egeo,ij",Raw edge geometric feature triple,"egeo,ij=(Δxij,Δyij,dij)∈R3"
+Hhidden; D,Outer hidden dimension (D in Figure 2),64
+h,Number of attention heads,4
+"d, dz",Per-head feature width; geometry embedding width,64 each
+"H0, hi0, xi",Initial feature matrix and its cell i row (x_i in Figure 2),H0∈RN×Hhidden; xi=hi0
+"Whi, H",Projected multi-head features of cell i and tensor across cells,"Whi∈Rh×d, H∈RN×h×d"
+"Wp, Wo",Multi-head input and output projection matrices,Learnable matrices
+fgeo⋅,Geometric encoder (two-layer MLP + GELU),Learnable network
+zij,Edge-level spatial geometric embedding,zij∈Rdz
+"eijexp, a",Expression attention scores; shared projection vector,"eijexp∈Rh, a∈R2d"
+"eijspa, MLPspa",Spatial attention scores; spatial attention MLP,eijspa∈Rh
+β,Raw learnable per-head balancing parameter,βϵRh
+β,"Attention balancing coefficient after Sigmoid activation,β=σ(β)","β∈(0,1)h"
+eij,Fused raw multi-head edge attention scores,eij=eijexp+β⊙eijspa
+αij,Incoming EdgeSoftmax weights; effective after training-only dropout,αij∈Rh
+"Wh,Wg",Learnable weight matrix of the message gating module,Learnable parameter
+"gjexp,gijgeo",Expression and geometry pre-sigmoid gate logits,gjexp=WhWhj; gijgeo=Wgzij
+gij,Full auxiliary message gate,"gij=σ(gijgeo+gjexp)∈(0,1)h×d"
+mij,Raw source message modulated by the full gate,mij=gij⊙Whj
+mij,Attention-weighted message,mij=αij⊙mij
+N(i),"Incoming edge instances of destination i, including repeated instances",Multiset of incoming source indices
+hiagg,Multi-head aggregated feature of cell i,hiagg=∑j∈N(i)mij∈Rh×d
+zi,Output-projected spatial message after head concatenation,zi=WoConcat(hiagg)∈RHhidden
+λres,Learnable scaling coefficient of the residual connection,Scalar
+"H(L),Hi(L)",Updated feature matrix and cell i representation (L=1 SGMP layer),"H(L)∈RN×Hhidden, Hi(L)∈RD"
+logits,Unnormalized classification score matrix output by the classification head,logits∈RN×C
+T,Set of cell indices in the training set,Set
+S,Set of cell indices in the test set,Set
+yi,True label of cell i,"Scalar, class index"
+"Ŷ,ŷi",Predicted label vector and cell i predicted label,"ŷi=argmaxc logitsi,c"
+wyi,Inverse-frequency weight from the training cells in the current fold,"N_train / (C × n_train,c)"
+"L,LCE",Total loss and class-weighted cross-entropy,L=LCE
+si,"Supertype label of cell i(e.g., Tumour/Immune/Stroma)",Discrete category
+Nk(i),Eight nearest other cells in raw-coordinate boundary evaluation (centre excluded),Set
+I⋅,"Indicator function; equals 1 if the condition holds, and 0 otherwise","{0,1}"
+Hi,Neighbourhood heterogeneity score of cell i,"Scalar, Hi∈[0,1]"
+τ,"Boundary decision threshold, adaptively selected per dataset","Scalar, 0≤τ≤1"
+Nboundary,Total number of boundary cells in the test set,Scalar
+Nbaseline_error,Number of samples mispredicted by the baseline model on boundary cells,Scalar
+Ncorrected,Number of boundary errors successfully corrected by SAMNet,Scalar
+Nremaining_error,Boundary cells misclassified by both models (Nboth_wrong in the paired analysis),Scalar
+Correction Rate,Boundary error correction rate,"Scalar, [0,1]"
+Nnewly_wrong ,Boundary cells correct for Baseline but wrong for SAMNet,Scalar
+Net correction rate,(Ncorrected − Nnewly_wrong) / Nbaseline_error,"Ratio, may be negative"
+Boundary accuracy change,(Ncorrected − Nnewly_wrong) / Nboundary,Ratio

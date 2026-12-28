@@ -1,0 +1,5 @@
+reference_label,Endothelial,Glial_program,Myeloid,Neuronal_program
+Endothelial,14,6,0,0
+Glial_program,1,105,10,2
+Myeloid,0,1,15,0
+Neuronal_program,1,3,2,125

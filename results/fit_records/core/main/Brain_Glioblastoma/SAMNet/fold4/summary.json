@@ -1,0 +1,111 @@
+{
+  "dataset": "Brain_Glioblastoma",
+  "model": "SAMNet",
+  "fold": 4,
+  "policy": "train_only",
+  "seed": 42,
+  "initial_model_sha256": "37ec4d900787cb56b987694d6c810374bbe61e138c68e427b59f1263dfff2aa6",
+  "graph_nodes": 37134,
+  "graph_edges": 334206,
+  "epochs_limit": 100,
+  "validation_patience": 50,
+  "lr": 0.005,
+  "weight_decay": 0.0001,
+  "clip_norm": 5.0,
+  "schedule": "constant",
+  "class_weights": [
+    0.7243610569633961,
+    10.358110723964382,
+    1.484903984903985,
+    2.704984329188151,
+    0.8423853153238248,
+    2.205324760962743,
+    0.42504686556731164,
+    1.8995385161519347,
+    0.5101729496786988
+  ],
+  "class_names": [
+    "Astrocyte_Reactive",
+    "CD8_NK",
+    "Endothelial",
+    "Fibroblast",
+    "Microglia_Activated",
+    "Neuron_GABAergic",
+    "Neuron_Glutamatergic",
+    "OPC",
+    "Oligodendrocyte"
+  ],
+  "class_counts": {
+    "Astrocyte_Reactive": 4104,
+    "CD8_NK": 287,
+    "Endothelial": 2002,
+    "Fibroblast": 1099,
+    "Microglia_Activated": 3529,
+    "Neuron_GABAergic": 1348,
+    "Neuron_Glutamatergic": 6994,
+    "OPC": 1565,
+    "Oligodendrocyte": 5827
+  },
+  "split_counts": {
+    "train": 26755,
+    "val": 4208,
+    "test": 6171
+  },
+  "split_class_counts": {
+    "train": [
+      4104,
+      287,
+      2002,
+      1099,
+      3529,
+      1348,
+      6994,
+      1565,
+      5827
+    ],
+    "val": [
+      473,
+      51,
+      267,
+      109,
+      673,
+      194,
+      1054,
+      217,
+      1170
+    ],
+    "test": [
+      718,
+      45,
+      462,
+      207,
+      1022,
+      206,
+      1192,
+      253,
+      2066
+    ]
+  },
+  "source_split_sha256": "adb4e48a9381dc5293c440bcf490f5c6ce3075b1dee1a62d98a226d99adce777",
+  "device": "cpu",
+  "torch": "2.1.0+cu121",
+  "dgl": "2.1.0",
+  "threads": 4,
+  "batch_size": 8192,
+  "aggregation_kernel": "index_add",
+  "compact_node_projection": true,
+  "best_validation_macro_f1": 0.9562496631269792,
+  "best_epoch": 85,
+  "last_epoch": 99,
+  "elapsed_seconds": 182.48918684299997,
+  "test_metrics": {
+    "acc": 0.9713174526008751,
+    "macro_f1": 0.9642540740982523,
+    "weighted_f1": 0.971295777229588
+  },
+  "checkpoint_sha256": "a1dc87263d96d3bb254a0b1d83504e1d54e948ecf6f87a55d3afe04ff177711f",
+  "prediction_sha256": "089b76632ab3076095ab68eaa3263ac241df78f8993224fd3e1e31716a2a053d",
+  "checkpoint_member": "Brain_Glioblastoma/checkpoint_sgmp_G_fold4.pth",
+  "training_history": "results/fit_records/core/main/Brain_Glioblastoma/SAMNet/fold4/training.csv",
+  "prediction_file": "results/predictions/Brain_Glioblastoma/fold4.csv.gz"
+}

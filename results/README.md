@@ -1,17 +1,23 @@
-# Saved paper results
+# Benchmark results and source data
 
-These source files support checking the paper's reported numbers. Some historical exports use distinct prediction versions, as noted below. `python scripts/verify_release.py` checks the saved fold metrics and the MoNet and GATv2 summary without modifying the results.
-
-| Path | Scope and use |
+| Location | Contents |
 | --- | --- |
-| `robustness/<dataset>/main/` | Canonical current SAMNet (`sgmp_G`) and expression-only Baseline core fold metrics for all nine datasets. |
-| `robustness/<dataset>/{main,off25,off50}/` | Table S10: seed 42, three grid origins, two models, five folds each; 135 paired fold differences across nine sections. The 15 repeats per section overlap and are descriptive. |
-| `stat_5fold_out/<dataset>/5fold_summary_mean_std.csv` | Historical comparison summaries, including GAT, GraphSAGE and scDeepSort. Some means differ from current Table 1 core values. |
-| `monet_gatv2_summary.csv`, `monet_gatv2_fold_metrics.csv` | MoNet and GATv2 (Table 1). Per-section averages and 90 fold-level scores with their paired SAMNet scores. |
-| `boundary_analysis/<dataset>/` | Historical boundary summaries for seven Xenium sections. The correction CSVs contain original errors and corrected cases. The bidirectional analysis in Table S14 of the supplement also requires counts of newly introduced errors on the pooled held-out folds. |
-| `k_ablation/` | Table S11: Skin K=4/8/12/16/24 and Breast_Rep1 K=4/8/12/16; nine configurations, 45 folds. Full model only, without a newly fitted Baseline at each K. |
-| `gpu_cost/time_memory.xlsx` | Figure S11 profiling source: Skin and Breast Rep1, K=8, fixed 100 epochs, seeds 42–46, no early stopping. Timing-only runs are separate from accuracy runs. |
+| `predictions/` | 45 main-grid tables with predictions from seven models, reference codes, cell identifiers and row indices |
+| `splits/`, `shifted_splits/` | 45 main-grid and 90 translated-grid spatial partitions |
+| `training_inventory.csv`, `fit_records/` | 635 training records with per-fold weights, validation curves, test scores and checkpoint digests |
+| `benchmark/` | Table 1, Table 2, paired metrics, Tables S6–S8 and class-specific boundary contributions |
+| `ablation/`, `component_ablation/` | Four ablations and the full model for Table S1 and Figure 7 |
+| `grid/`, `k/` | Grid-origin and neighbourhood-size results for Tables S10, S11 and S20 |
+| `annotation_sensitivity/` | Table S12, including subset definitions and fold scores |
+| `adapted_spatial_baselines/` | Supervised GraphST and STAGATE comparisons for Table S9 |
+| `displayed_tables/` | 34 table panels, including a text transcription of Table S2 |
+| `figures/` | 19 figures in PNG and PDF formats |
+| `robustness/`, `k_ablation/` | Fold metrics for the grid and neighbourhood analyses |
+| `monet_gatv2_fold_metrics.csv`, `monet_gatv2_summary.csv` | MoNet and GATv2 scores by fold and dataset |
+| [GPU measurements](gpu_cost/time_memory.xlsx) | Separate workload measurements for Figure S11 |
 
-Code identifiers follow `DATASET_TAG`. The display-name mappings and dataset provenance for Table S13 are in [DATA_SOURCES.md](../DATA_SOURCES.md). All nine sections enter the overall benchmark equally; component ablations and historical boundary summaries cover seven Xenium sections. `K` is neighbourhood size, while `grid_n=8` specifies the nominal grid intervals. Occupied block counts need not equal 64 because the original floor/index encoding is unclipped.
+Fit paths use stage, configuration, dataset, model and fold. The main prediction tables join core and comparator predictions into columns. The inventory records the digest of each individual training prediction export. The checker validates the joined columns against held-out identifiers and scores. Other fits have separate prediction files.
 
-Five-pair two-sided exact Wilcoxon tests have a minimum p-value of 0.0625. Cell bootstrap intervals and McNemar tests are conditional summaries, not independent-donor evidence. Complete reproduction also needs version-aligned raw inputs, split anchors and checkpoints/predictions; fixed seeds alone do not guarantee identical historical exports. See [REPRODUCE.md](../REPRODUCE.md).
+For Tables S14 and S19 see [boundary analysis](../analysis/boundary_events/README.md). Tables S15, S17 and S18 use [external references](../analysis/external_reference_validation/README.md). Table S21 uses [class abundance](../analysis/abundance_headroom/README.md). Tables S16 and S22 use the [Rep1 to Sample2 transfer](../analysis/breast_cross_section_transfer/README.md) and [B1 section 2 to B4 transfer](../analysis/breast_independent_donors/README.md).
+
+See the [reproduction guide](../REPRODUCE.md) for the analysis commands.

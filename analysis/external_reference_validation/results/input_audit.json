@@ -1,0 +1,232 @@
+{
+  "prediction_family": "current_main, Table 1",
+  "verified_training_fold_models": 90,
+  "boundary": "Reference-valid center and at least five of eight original raw-coordinate neighbors valid and in a different compartment",
+  "bootstrap": {
+    "seed": 20261214,
+    "repetitions": 2000,
+    "grid": "8x8, occupied blocks sampled with replacement"
+  },
+  "datasets": {
+    "Breast_Rep1": {
+      "n_annotated": 160047,
+      "n_accepted": 154732,
+      "n_boundary_complete": 17467,
+      "n_boundary_5_of_8": 22756,
+      "folds": {
+        "0": 30174,
+        "1": 33919,
+        "2": 30416,
+        "3": 29535,
+        "4": 36003
+      },
+      "matched_exactly_by_id_fold_and_label": true,
+      "reference_scored_cells_sha256": "38e89d8e244e1aaac89bdc6b2b0a511e90b33f1dd4d219c9e2a31fd51573309e",
+      "archived_neighbor_indices_sha256": "3592127afe31d9b698d2738c579877476ba807df26d7484abe806e3c313258de",
+      "main_oof_sha256": {
+        "fold0.csv.gz": "26e75cf45e13eafa2565acbd647eb1ee73be46fb0499396ea6266faa5151ee02",
+        "fold1.csv.gz": "8ebb38dfcfb1b1c0cf9014873a88d9707f3c02cc25e3adb9a4333e58388846b5",
+        "fold2.csv.gz": "11dc1adce3c705f1420c9f36693684ab81c6e89f88038b4d7d1134555f554579",
+        "fold3.csv.gz": "d704fe50bd0410c1be9ea0f9ecfa5a84869ccde120fdccae4bc37fbb64057c21",
+        "fold4.csv.gz": "81f45a2afb56214ed6f111ed271b1a958ba09635f63a2ee456f394ba4d42f167"
+      }
+    },
+    "Breast_Sample2": {
+      "n_annotated": 116763,
+      "n_accepted": 78276,
+      "n_boundary_complete": 626,
+      "n_boundary_5_of_8": 4399,
+      "folds": {
+        "0": 24100,
+        "1": 16183,
+        "2": 24589,
+        "3": 25276,
+        "4": 26615
+      },
+      "matched_exactly_by_id_fold_and_label": true,
+      "reference_scored_cells_sha256": "dbaa3c0a2350b496722fdd1d264a1e75fa7ba21cbd8d5309df4dfdbcceb5fd02",
+      "archived_neighbor_indices_sha256": "206cb38fd3fe094e2652f341efe5d38b7b30416188662a8f12a28a44fb6aa697",
+      "main_oof_sha256": {
+        "fold0.csv.gz": "208a5796a3a9d18399f2f57892c04a2fc196da41e26fd9b44dd93c1952ba4299",
+        "fold1.csv.gz": "d93077919f14a729a738ae9b0e4b185ea7089df15f660ef1b0ed073e5210c97b",
+        "fold2.csv.gz": "eaee885c578d29f83231ba2ddfc2a16506e9b3d506c853043953cf3a5cde261c",
+        "fold3.csv.gz": "c606d5db98f490a40b6664ad5aa1c61beaeb9f1cbcb5619d0d8a1dbc5690b78f",
+        "fold4.csv.gz": "2d7ea5ebd889ae750e22a7c36d296819f102f43e81bfcdf55c622be4e828f56a"
+      }
+    },
+    "Lung": {
+      "n_annotated": 161894,
+      "n_accepted": 106732,
+      "n_boundary_complete": 472,
+      "n_boundary_5_of_8": 3175,
+      "folds": {
+        "0": 39396,
+        "1": 40905,
+        "2": 20034,
+        "3": 34499,
+        "4": 27060
+      },
+      "matched_exactly_by_id_fold_and_label": true,
+      "reference_scored_cells_sha256": "345ea316b6afbf38d2b390ac59e6df9678fb37160f39a64c6e7bb1f7757cb801",
+      "archived_neighbor_indices_sha256": "a52d4563df7bd1cbac996a5bdd9ce5bc0178b6a0554f0824207b64cad565fa98",
+      "main_oof_sha256": {
+        "fold0.csv.gz": "4d30d352800b15476581e3a839a0e760a7727801a2f33ceefe4e470e6bf7a91d",
+        "fold1.csv.gz": "16fabc8f6ea23030867524223e950ecbe19bfe5bb733a9960b95471fc969e166",
+        "fold2.csv.gz": "57572e9b5f00ce359a3c886028eb89e05a97e4740f3b3ec4cc09e6c1d946a4c2",
+        "fold3.csv.gz": "a65dc82bd7aa0fd9fe335f165a66f906c92f870bf6757c7996aace80a0dd327f",
+        "fold4.csv.gz": "01a1832e26128019e06b7078e6f20e3c93030ad04c86d08e038135f3ee257102"
+      }
+    },
+    "Brain_Alzheimers": {
+      "n_annotated": 44955,
+      "n_accepted": 18916,
+      "n_boundary_complete": 6,
+      "n_boundary_5_of_8": 344,
+      "folds": {
+        "0": 8806,
+        "1": 10625,
+        "2": 7679,
+        "3": 8406,
+        "4": 9439
+      },
+      "matched_exactly_by_id_fold_and_label": true,
+      "reference_scored_cells_sha256": "4e64f0b6810cc2662e7536edc33a62c344426b516193d416f34818ac4a5990d5",
+      "archived_neighbor_indices_sha256": "caa6c1e5eca0a4f7f87e7d77b2b7a00dca88e2608cd1eb3d969fb6845ae158be",
+      "main_oof_sha256": {
+        "fold0.csv.gz": "0b33d5f1a7372c6c23bf841e23aba743d8e54201006fdc33dc1af237262ac094",
+        "fold1.csv.gz": "ee5cd52b107e6e06f65d173cfb42acd45284a02cf7d3673153ba1051e2422ab3",
+        "fold2.csv.gz": "0211d4274e1e26709e22a6ef47ca633fcb9e7c906772ebcdca088db3cd2e3043",
+        "fold3.csv.gz": "f99786f2af7e53d6d8fb94f4787f8830058c3858cf99bf007515bd4552c04af1",
+        "fold4.csv.gz": "83158d654db038b5663ea525f635d38f15965f6df0828a597e5918d043edde7b"
+      }
+    },
+    "Brain_Glioblastoma": {
+      "n_annotated": 37134,
+      "n_accepted": 31530,
+      "n_boundary_complete": 3075,
+      "n_boundary_5_of_8": 7507,
+      "folds": {
+        "0": 7427,
+        "1": 8256,
+        "2": 8968,
+        "3": 6312,
+        "4": 6171
+      },
+      "matched_exactly_by_id_fold_and_label": true,
+      "reference_scored_cells_sha256": "d0aefb4f6f1d69407ddc108a69f7df3617303cc7b40f7d11ab704033e4ce0468",
+      "archived_neighbor_indices_sha256": "44f5f80a76978dc6e7d79ac88b4f521a6e5d0f0b95f605458ccbd9f8528d5b1b",
+      "main_oof_sha256": {
+        "fold0.csv.gz": "3d6c4dc9415c3e0074fbe84202eab6742df98b46419cb0e09fdd0b9d23f84d6e",
+        "fold1.csv.gz": "308d4f7bd00f2d718370ae84d15e7c0377b0412b3685d2e29b51eccdc1602f08",
+        "fold2.csv.gz": "66e83722db18f7bd12c5377a7418cf2dab4f9659aa598fff2d049fd8aa984810",
+        "fold3.csv.gz": "06d01bafa9107af7ed69122c6ad8178b3571a6365568c34d9cfffb63464f7e45",
+        "fold4.csv.gz": "4c7103e45ad5df2614daba65fd38d3d5a328bda2bc48527b683fea7b8eae9a0c"
+      }
+    },
+    "Kidney": {
+      "n_annotated": 56504,
+      "n_accepted": 32184,
+      "n_boundary_complete": 40,
+      "n_boundary_5_of_8": 477,
+      "folds": {
+        "0": 12321,
+        "1": 12198,
+        "2": 9075,
+        "3": 10942,
+        "4": 11968
+      },
+      "matched_exactly_by_id_fold_and_label": true,
+      "reference_scored_cells_sha256": "90ae258fd150e950c8a16a0026887a348d4c241aff9d2c4e017d97013b8d38bb",
+      "archived_neighbor_indices_sha256": "5dc2d9cc04ae904bedbaf12a8ff3d2e00ad8406a6c6296cdb982190a3b693e95",
+      "main_oof_sha256": {
+        "fold0.csv.gz": "838a0be9155a8565392d8ddd9a11d4cf04bd9a7cebb59076e3bd863a4caf51cf",
+        "fold1.csv.gz": "eaa8d897ca43dd0486dec374220e5c907564011f486b318d36d66a734ab39ffc",
+        "fold2.csv.gz": "ce425707cab9ba706de97f840d30caaab039eb2fb9ed4fb3620fd02a8332eb4d",
+        "fold3.csv.gz": "c266378ad82f73b1bb75d5378cefb5ca3ae39454578b4e55aa385ed7275ae27c",
+        "fold4.csv.gz": "f75af398b3af55b65688bec8910569f5bb7ae8e48f625e28de35a5881f383c65"
+      }
+    },
+    "Pancreas": {
+      "n_annotated": 140194,
+      "n_accepted": 55480,
+      "n_boundary_complete": 11,
+      "n_boundary_5_of_8": 595,
+      "folds": {
+        "0": 25426,
+        "1": 34846,
+        "2": 30733,
+        "3": 26777,
+        "4": 22412
+      },
+      "matched_exactly_by_id_fold_and_label": true,
+      "reference_scored_cells_sha256": "7140a6df5a636df412ddf10ccaaf67590699329c4c1cc8a3ebe893c643ae48b2",
+      "archived_neighbor_indices_sha256": "9781b64f22ac9d07a6ff3ef9f4583ac7a780627e40a3e1c84b52d983e388bbee",
+      "main_oof_sha256": {
+        "fold0.csv.gz": "9022995c6a2114f3a24bf140eb755e89622717b54d7874ca74a780d6c196858e",
+        "fold1.csv.gz": "8669dfe9d5d192941f8b5eb5385c6709c29553ecd7804bbe783a3ad6cb11da6a",
+        "fold2.csv.gz": "a29100fa4ba57a09c9cbd6dc1cf47ff38adf6652a54cf5fe541a5199df383b83",
+        "fold3.csv.gz": "50a39c5d15ae4a695ef1dce4134431640a4cc2e5682d4d71e76d1cd66af5904a",
+        "fold4.csv.gz": "54dffa77bd87ce8a0605069641aff9c36e4217d04d172888a4175cebad6f0a5e"
+      }
+    },
+    "Skin": {
+      "n_annotated": 99764,
+      "n_accepted": 43399,
+      "n_boundary_complete": 21,
+      "n_boundary_5_of_8": 330,
+      "folds": {
+        "0": 26642,
+        "1": 28915,
+        "2": 17164,
+        "3": 10572,
+        "4": 16471
+      },
+      "matched_exactly_by_id_fold_and_label": true,
+      "reference_scored_cells_sha256": "40335f4bc5abf604311c0914de80fb4a4aee3d42480d8449789efbb5aaa4318a",
+      "archived_neighbor_indices_sha256": "dd58c232ff71b063527ba6098b3b05814dc3f2a24010033a47459727674e5e86",
+      "main_oof_sha256": {
+        "fold0.csv.gz": "8cb9a45ecfa2a6b37feab537f5cc097dfacf608a8db61798b9d02ea65e5bd1de",
+        "fold1.csv.gz": "b06246d4cce62c75f2bf0e705d67dcbc6fe6616f886095d697efff13750c7379",
+        "fold2.csv.gz": "26f067c62e57e35eb2e55cc418881c63ad87338630f03e279d0a79257b758dc1",
+        "fold3.csv.gz": "0fef056b02be3f2c9b3b98454ff3fa402a5f232f632a2b069abfb9ca2a060215",
+        "fold4.csv.gz": "11667b211f6f9212db392624e434e6bdf5fbcebf4d3da1a76054fc0205da9fde"
+      }
+    },
+    "MERFISH_Lung": {
+      "n_annotated": 58919,
+      "n_accepted": 9135,
+      "n_boundary_complete": 3,
+      "n_boundary_5_of_8": 69,
+      "folds": {
+        "0": 15728,
+        "1": 6631,
+        "2": 18288,
+        "3": 10407,
+        "4": 7865
+      },
+      "matched_exactly_by_id_fold_and_label": true,
+      "reference_scored_cells_sha256": "54ae3209848ee47f4dc91425a8b36df88bbc0135134b0ea0a44f9dd73a15f0d7",
+      "archived_neighbor_indices_sha256": "71c9962d9be958dd57ca13c9de7d9d6dea669444b0905df36950b139e537931e",
+      "main_oof_sha256": {
+        "fold0.csv.gz": "4393ea83065ee7fb5bc5adc3642389011a1a69b62cb1c28a03544388a0ab00b4",
+        "fold1.csv.gz": "1019dc541317b28693d08fa5b21e1b8302b3f247fe1eafdf14d119ad34fc05d1",
+        "fold2.csv.gz": "5e86dbd69519a1028d55d75e60497f1c69e7417ecee593f7ce89c280230cd2b5",
+        "fold3.csv.gz": "565a83e0ed5cd685cc4d4d710ccce5e502a84309b0dfbaf599cbe8f98c402ff7",
+        "fold4.csv.gz": "21e11521f2deca4cdf8d93e424fb0ad270d32f77925572861b594f7b7c1d3446"
+      }
+    }
+  },
+  "sample2_published": {
+    "source": [
+      "Janesick et al., workbook Xenium Fig 6 unsupervised",
+      "published clustering/marker annotations of the same Xenium section",
+      "https://zenodo.org/records/10076046",
+      "The annotations are from the same section. Their prior use by the annotator is unknown."
+    ],
+    "lineage_table_sha256": "2b9091f860928814971f85e22dc5e03640a8f63d2acaa11e496397043416de89",
+    "ontology_sha256": "d2b7e24dea8420c8071d8fe8b0c5f1602ab8f6270a1e4de7faa11b69384672c9",
+    "n_id_matched": 116763,
+    "n_accepted": 115192,
+    "n_boundary_5_of_8": 23660
+  }
+}

@@ -1,74 +1,123 @@
-# Reproducing the SAMNet results
+# Reproducing the SAMNet benchmark
 
-Run commands from the repository root in Linux/WSL. The repository supplies code, processed annotations and saved paper results. A full historical benchmark rerun also requires the archived inputs listed below.
+Use the repository root and the Python 3.10 Linux or WSL2 environment in [requirements-tested.txt](requirements-tested.txt). See the [data layout](data/README.md) for provider files. The supplied predictions support scoring without raw matrices.
 
-## Environment and inputs
-
-The MoNet and GATv2 runs for Table 1 used Python 3.10 and CPU. Figure S11 used an RTX 3090 with PyTorch/DGL 2.1.0+cu118. `requirements.txt` lists the project dependencies.
-
-For a new CUDA 11.8 environment, the supplied setup recipe is:
+## Verification
 
 ```bash
-ENV_NAME=samnet_repro bash scripts/install_env_wsl_cu118.sh
-conda activate samnet_repro
-python -c "import torch, dgl; print(torch.__version__, dgl.__version__, torch.cuda.is_available())"
+python scripts/check_fold_weights.py
+python scripts/verify_release.py
+python scripts/verify_fold_metrics.py
+python analysis/benchmark/score_predictions.py --output output/benchmark
+python analysis/benchmark/score_strata.py --output output/strata.csv
+python analysis/benchmark/score_adapted_baselines.py --output output/adapted
+python analysis/benchmark/annotation_sensitivity.py --output output/annotation
+python analysis/neighborhood_sensitivity/summarize_results.py --output output/k
 ```
 
-Use a new environment name because the installer reinstalls packages in an existing environment of that name. The recipe has been reviewed. A fresh environment installation has yet to be verified.
+`verify_release.py --require-assets` checks the two optional [binary archives](RELEASE_ASSETS.md). `scripts/verify_training.py` validates the 635 weighted training records, counts, weights, validation epochs and prediction scores.
 
-Download the exact original releases in [DATA_SOURCES.md](DATA_SOURCES.md), following [data/README.md](data/README.md). The nine compressed annotation CSVs are included. Raw matrices, historical split `.npz` anchors and matching checkpoints/predictions must be obtained separately or regenerated. A permanent archive containing all those historical versions has not been verified.
+## Main-grid training
 
-## Check the saved source data without training
+Start with an empty output directory. `--use-recorded-settings` selects the recorded thread and batch settings and restores the saved initial state for each SAMNet fold.
 
 ```bash
-python scripts/verify_release.py --json /tmp/samnet_local_release_audit.json
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=3
+export MKL_NUM_THREADS=3
+export CUDA_VISIBLE_DEVICES=""
+for model in Baseline SAMNet; do
+  python analysis/training/train_paired.py --package . --data-root data --model "$model" --use-recorded-settings
+done
+python analysis/training/train_additional_models.py --package . --data-root data --use-recorded-settings \
+  --dataset Breast_Rep1 Breast_Sample2 Lung Brain_Alzheimers Brain_Glioblastoma Kidney Pancreas Skin MERFISH_Lung \
+  --model GraphSAGE GAT MoNet GATv2
+python analysis/training/train_additional_models.py --package . --data-root data --use-recorded-settings \
+  --dataset Breast_Rep1 Breast_Sample2 Lung Brain_Alzheimers Brain_Glioblastoma Kidney Pancreas \
+  --model No_spatial_attention No_geometry_gate No_residual Edge_shuffle
 ```
 
-This standard-library command checks nine annotation ID cohorts, 27 grid/model-pair configurations (135 paired folds), nine K configurations (45 folds), and the 90 MoNet and GATv2 fold scores supporting Table 1. It recomputes means, population SDs and paired gains from the saved fold metrics. With `--json` it writes a separate report.
+See the [training guide](analysis/training/README.md) for receiver batching and random states. Each weighted fit estimates class weights from its training fold. Validation Macro F1 selects the checkpoint. The main grid uses K = 8 and the assignments in `results/splits/`. The full-graph `samnet/main.py` trainer also computes weights from the active mask.
 
-## Model comparisons (Table 1)
+## Grid and K sensitivity
+
+The offset runs verify the supplied partitions by reconstructing them from the grid settings. The K experiment uses the main-grid Baseline. Each K, including 8, has its own SAMNet fits.
 
 ```bash
-python samnet/main.py 42 0,0 main
+for ds in Breast_Rep1 Breast_Sample2 Lung Brain_Alzheimers Brain_Glioblastoma Kidney Pancreas MERFISH_Lung Skin; do
+  threads=3
+  if [ "$ds" = Skin ]; then threads=6; fi
+  for tag in off25 off50; do
+    python analysis/training/strict_reuse/run_sensitivity.py --package . --data-root data --dataset "$ds" --tag "$tag" --threads "$threads"
+  done
+done
+for ds in Skin Breast_Rep1; do
+  settings="K4 K8 K12 K16"
+  if [ "$ds" = Skin ]; then settings="$settings K24"; fi
+  for tag in $settings; do
+    python analysis/training/strict_reuse/run_sensitivity.py --package . --data-root data --dataset "$ds" --tag "$tag" --threads 6
+  done
+done
 ```
 
-Configure `samnet/config.py` for the selected dataset and model. The shared `EXP_MODE` setting selects the graph baselines `gat`, `graphsage`, `monet` and `gatv2`. Xenium path/model overrides include `SCST_DATA_DIR`, `SCST_ANNO`, `SCST_TAG`, `SCST_EXP_MODE`, `SCST_SAVE_PATH` and `SCST_K`. For MERFISH, select the MERFISH loader in `samnet/main.py` and set `TAR_PATH`, `SAMPLE_PATH` and `ANNO_FILE`.
+## Checkpoint inference and comparators
 
-The default full-model mode is `samnet`; archived runs use the legacy `sgmp_G` implementation. To reproduce an archived comparison, retain its exact mode, inputs, split anchors and selected prediction version rather than treating current defaults as an interchangeable historical checkpoint. The supplied entry point trains one selected dataset/model and is not a complete external-baseline benchmark launcher. The scDeepSort comparison in this study uses random initialisation, **without HCL pretraining**.
-
-The transductive protocol uses `grid_n=8`, seed 42 and K=8. It floors coordinate-derived block indices without clipping, shuffles the occupied encoded block IDs and uses `numpy.array_split` to assign five test groups. Boundary indices can produce additional encoded blocks; do not assume exactly 64 occupied blocks or fixed 13/13/13/13/12 group sizes. For fold f, remaining block IDs are shuffled with seed 42+f and `int(0.8/0.9 * n_remaining)` assigned to training, the rest to validation. Test labels are excluded from loss, while the graph and unlabelled node features remain available throughout training.
-
-Current SAMNet and expression-only baseline core scores are in `results/robustness/<dataset>/main/`. The Table 1 MoNet and GATv2 summary and per-fold scores are in `results/monet_gatv2_summary.csv` and `results/monet_gatv2_fold_metrics.csv`. Some historical summaries under `results/stat_5fold_out/` use different prediction versions from the current Table 1. See the [paper results index](results/README.md) for the scope of the historical boundary exports and their relationship to Table S14.
-
-## Grid placement sensitivity (Table S10)
+Place `core_checkpoints.zip` in `release_assets/` for inference. Use other dataset names and folds 0–4 for additional checks.
 
 ```bash
-python samnet/robustness/run_robustness.py
+python analysis/benchmark/infer_core.py --dataset Breast_Rep1 --model Baseline --fold 0
+python analysis/benchmark/infer_core.py --dataset Breast_Rep1 --model SAMNet --fold 0
+python third_party/scdeepsort/run_folds.py --dataset Breast_Rep1 --fold 0 --prepare-only
+python third_party/scdeepsort/run_folds.py --dataset Breast_Rep1 --fold 0 --gpu -1
 ```
 
-Select the dataset and model before each run. The runner invokes main/off25/off50 at seed 42, five folds each. Runtime outputs are under `samnet/results/robustness/<dataset>/<tag>/`; the frozen paper CSVs are under `results/robustness/`. Extra-seed runs are optional extensions and are not part of the reported 15-fold sensitivity result. `analyze_robustness.py` defaults to Breast_Rep1 and may include extra-seed folders: inspect its selected dataset and input tags before using it. Use the read-only checker above for the archived nine-dataset means and gains.
+scDeepSort uses unweighted cross-entropy and random initialisation without HCL pretraining. The [adapted comparison](results/adapted_spatial_baselines/README.md) uses the GraphST and STAGATE test predictions for the same cells and folds as SAMNet. The class-weight policies for these adaptations are unknown.
 
-The 15 folds overlap in their underlying cells and are descriptive repeats. With five nonzero pairs, the minimum two-sided exact Wilcoxon p-value is 0.0625. Cell-level bootstrap and Bonferroni-corrected McNemar results are conditional on the saved fold and do not remove spatial dependence.
-
-## Neighbourhood sensitivity (Table S11)
-
-The following commands inspect exactly the reported K ranges without fitting:
+## Derived analyses and figures
 
 ```bash
-python samnet/ablations/run_k_ablation.py --datasets Skin --ks 4 8 12 16 24 --dry-run
-python samnet/ablations/run_k_ablation.py --datasets Breast_Rep1 --ks 4 8 12 16 --dry-run
+python analysis/boundary_events/analyze_boundary_events.py --output output/boundary
+python analysis/boundary_events/standardise_interfaces.py --output output/interface_standardisation.json
+python analysis/spatial_context/analyze.py --output output/spatial_context
+python analysis/abundance_headroom/analyze.py --output output/headroom
+python analysis/external_reference_validation/score_external_references.py --output output/external_references
+python analysis/breast_independent_donors/compare_sample2.py --output output/sample2_reference
+python analysis/benchmark/plot_benchmark.py --output output/figures
+python analysis/benchmark/plot_component_ablation.py --output output/figures
+for ds in Breast_Rep1 Breast_Sample2 Lung; do
+  python analysis/boundary_events/plot_boundary_events.py --dataset "$ds"
+done
+python analysis/fitted_diagnostics/plot_saved.py --output output/figures
 ```
 
-Remove `--dry-run` to fit missing jobs. Input checks require the original raw-data layout. `verify_release.py` checks the saved paper CSVs. Table S11 reports full SAMNet (`sgmp_G`) performance at each K. `samnet/ablations/summarize_k_ablation.py` regenerates the summary and writes files.
+The diagnostic plotting command uses `fitted_diagnostics.zip`. For a raw-data check use `python analysis/fitted_diagnostics/compute_from_checkpoints.py --dataset Breast_Rep1 --data-root data`. The complete set of figures is in `results/figures/`.
 
-## GPU cost source data (Figure S11)
+The external-reference evaluation uses the matched Sample2 lineage table supplied in the repository. To check it against a locally exported copy of the source annotations, follow the [external RNA reference guide](analysis/external_reference_validation/README.md) and pass `--published-labels`. The resulting table and boundary masks use the same target cohort in both modes.
+
+## Cross-donor transfer and external gene-expression references
+
+Rep1 to Sample2 uses 280 shared Ensembl features and source-fitted expression statistics, class weights and frozen target inference.
 
 ```bash
-python scripts/plot_gpu_cost.py --xlsx results/gpu_cost/time_memory.xlsx --out-dir /tmp/samnet_gpu_figures
+python analysis/breast_cross_section_transfer/run_transfer.py --data data --output output/rep1_sample2
 ```
 
-This plots the saved workbook, not a fresh benchmark. Profiling used fixed 100 epochs, seeds 42–46, no early stopping, synchronised GPU wall-clock time and peak reserved GPU memory. It excludes data loading/preprocessing/graph construction and initial device transfer. Profiling Macro F1 is not an accuracy source for Table 1.
+The independent B1_2 to B4 transfer has instructions in [analysis/breast_independent_donors/README.md](analysis/breast_independent_donors/README.md). Its reference matrix can be reconstructed from GEO by the reference preparation utilities. Obtain the third-party per-cell expression panels from the public sources listed in [DATA_SOURCES.md](DATA_SOURCES.md) and consult their licence terms. The commands below illustrate the preparation steps.
 
-## Statistical scripts and large artefacts
+```bash
+python analysis/external_reference_inputs/prepare_query_counts.py --data-root data --dataset Breast_Sample2
+python analysis/external_reference_inputs/build_reference_panels.py breast --raw-reference-dir /path/to/geo/reference/files
+python analysis/external_reference_inputs/transfer_reference_labels.py --dataset Breast_Sample2
+```
 
-The statistical entry point is `samnet/statistic/run_5fold_stat.py`, using `samnet/statistic/statistical_test.py`. It requires the matching historical checkpoints and external scDeepSort outputs and is not a standalone reconstruction from the small summary CSVs. Fixed seeds alone cannot resolve mismatched inputs, checkpoint selection or prediction versions. Preserve existing archived metrics until a version-aligned rerun is independently checked.
+The independent donor run uses the reconstructed Breast_Sample2_GSE176078_6donors.npz from local_reference_data/panel_refs/. For more reference series see `build_reference_panels.py --help` and the metadata/links in [DATA_SOURCES.md](DATA_SOURCES.md). The supplied scores and exact neighbour sets support evaluation without downloading the reference expression matrices. Rebuilding the reference panels requires the provider matrices and the corresponding annotation files. The cross-donor and reference agreement analyses are conditional on the label-construction scheme.
+
+## GPU profiling
+
+```bash
+python scripts/plot_gpu_cost.py --xlsx results/gpu_cost/time_memory.xlsx --out-dir output/gpu_cost
+```
+
+Figure S11 reports fixed 100-epoch profiling, seeds 42–46, synchronized GPU wall time and peak reserved memory on RTX 3090 hardware, excluding input/preprocessing and graph construction. The profiling F1 is separate from Table 1.
+
+

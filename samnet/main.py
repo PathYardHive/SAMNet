@@ -5,7 +5,6 @@ from pathlib import Path
 import torch
 import dgl
 import torch.optim as optim
-from torch.optim.lr_scheduler import CosineAnnealingLR
 from config import *
 from preprocess import XeniumPreprocessor
 from preprocess import MERFISHPreprocessor
@@ -40,8 +39,10 @@ def main(seed=SEED, grid_offset=(0.0, 0.0), tag="main"):
     set_seed(seed)
     # Dataset
     print("\nLoading Dataset ...")
-    dataset = XeniumPreprocessor().load_data()
-    # dataset = MERFISHPreprocessor(TAR_PATH, SAMPLE_PATH, ANNO_FILE).load_data()
+    if DATASET_TAG == "MERFISH_Lung":
+        dataset = MERFISHPreprocessor(TAR_PATH, SAMPLE_PATH, ANNO_FILE).load_data()
+    else:
+        dataset = XeniumPreprocessor().load_data()
 
     # Graph
     print("\nBuilding Graph ...")
@@ -109,15 +110,12 @@ def main(seed=SEED, grid_offset=(0.0, 0.0), tag="main"):
             print(f"save fold{fold_i} split npz → {npz_path}")
 
         optimizer = optim.AdamW(model.parameters(),lr=LR,weight_decay=WEIGHT_DECAY)
-        scheduler = CosineAnnealingLR(optimizer,T_max=EPOCHS,eta_min=ETA_MIN)
         # save the best checkpoint of each fold under its own path so folds do not overwrite each other
         fold_save_path = str(run_dir / f"checkpoint_{EXP_MODE}_fold{fold_i}.pth")
         trainer = Trainer(
             model=model,
             graph=graph,
             optimizer=optimizer,
-            scheduler=scheduler,
-            class_weights=graph.class_weights,
             device=DEVICE,
             save_path=fold_save_path
         )

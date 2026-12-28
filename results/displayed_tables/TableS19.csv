@@ -1,0 +1,5 @@
+Focal interface,Comparison,Cells (n)focal / other,Focal Δ ACC (pp),Other Δ ACC (pp),Contrast [95% interval] (pp)
+"Lung, tumour–stromal",Unstandardised,"4,565 / 31,366",+2.87,+0.92,"+1.95 [+1.24, +2.76]"
+"Lung, tumour–stromal",Standardised,"4,565 / 13,179",+2.87,+2.20,"+0.67 [+0.02, +1.37]"
+"Sample2, tumour–immune",Unstandardised,"2,776 / 20,325",−0.65,+0.92,"−1.57 [−2.33, −0.82]"
+"Sample2, tumour–immune",Standardised,"2,690 / 6,672",−0.59,+0.65,"−1.24 [−1.99, −0.46]"

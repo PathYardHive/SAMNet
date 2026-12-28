@@ -1,109 +1,84 @@
-"""Read-only checks of the locally prepared paper source data.
-
-This validates saved data and summaries; it does not certify public access,
-retrain models, or replace the original checkpoint/prediction audits.
-"""
+"""Verify version-aligned publication results, partitions, source hashes and assets."""
 from pathlib import Path
-import argparse,csv,gzip,json,math,statistics
+import argparse
+import sys
+import json
+import hashlib
+import gzip
+from zipfile import ZipFile
+import numpy as np
+import pandas as pd
 
 ROOT=Path(__file__).resolve().parents[1]
-DATASETS={'Breast_Rep1':'breast','Breast_Sample2':'breast2','Lung':'lung','Brain_Alzheimers':'brain','Brain_Glioblastoma':'brain2','Kidney':'kidney','Pancreas':'pancreas','Skin':'skin','MERFISH_Lung':'GSM9049384_MERFISH_cell_annotation'}
-EXPECTED_N={'Breast_Rep1':160047,'Breast_Sample2':116763,'Lung':161894,'Brain_Alzheimers':44955,'Brain_Glioblastoma':37134,'Kidney':56504,'Pancreas':140194,'Skin':99764,'MERFISH_Lung':58919}
-METRICS=['acc','macro_f1','weighted_f1']
-def folds(path):
-    with path.open(newline='',encoding='utf-8-sig') as f:rs=list(csv.DictReader(f))
-    assert len(rs)==5 and sorted(int(r['fold']) for r in rs)==list(range(5)),str(path)
-    out={int(r['fold']):{m:float(r[m]) for m in METRICS} for r in rs}
-    assert all(math.isfinite(v) and 0<=v<=1 for row in out.values() for v in row.values()),str(path)
-    return out
+RESULTS=ROOT/"results"
+sys.path.insert(0,str(ROOT/"analysis/benchmark"))
+from score_predictions import compute, DATASETS
+from score_adapted_baselines import compute as adapted
+from annotation_sensitivity import compute as sensitivity
+from inputs import split,anchor
+from verify_training import verify_training
 
-
-def verify_graph_baselines():
-    with (ROOT / 'results/monet_gatv2_fold_metrics.csv').open(newline='') as file:
-        rows = list(csv.DictReader(file))
-    scores = {
-        (row['dataset'], row['model'], row['metric'], int(row['fold'])): row
-        for row in rows
-    }
-    models = ('monet', 'gatv2')
-    expected = {
-        (dataset, model, metric, fold)
-        for dataset in DATASETS for model in models
-        for metric in METRICS for fold in range(5)
-    }
-    assert len(rows) == len(scores) and scores.keys() == expected
-
-    with (ROOT / 'results/monet_gatv2_summary.csv').open(newline='') as file:
-        summaries = list(csv.DictReader(file))
-    comparisons = {(row['dataset'], row['model']) for row in summaries}
-    assert len(summaries) == len(comparisons)
-    assert comparisons == {(dataset, model) for dataset in DATASETS for model in models}
-    references = {
-        dataset: folds(ROOT / 'results/robustness' / dataset / 'main/fold_metrics_sgmp_G.csv')
-        for dataset in DATASETS
-    }
-    for summary in summaries:
-        dataset, model = summary['dataset'], summary['model']
-        for metric in METRICS:
-            values, reference_values, deltas = [], [], []
-            for fold in range(5):
-                row = scores[dataset, model, metric, fold]
-                value, reference = float(row['value']), float(row['samnet'])
-                delta = 100 * (value - reference)
-                assert 0 <= value <= 1, (dataset, model, metric, fold)
-                assert math.isclose(reference, references[dataset][fold][metric], abs_tol=1e-12)
-                assert math.isclose(delta, float(row['delta_vs_samnet_pp']), abs_tol=1e-10)
-                values.append(value)
-                reference_values.append(reference)
-                deltas.append(delta)
-            for suffix, value in (
-                ('mean', statistics.fmean(values)),
-                ('std', statistics.pstdev(values)),
-                ('samnet_mean', statistics.fmean(reference_values)),
-                ('delta_vs_samnet_pp', statistics.fmean(deltas)),
-            ):
-                assert math.isclose(value, float(summary[f'{metric}_{suffix}']), abs_tol=1e-10), (
-                    dataset, model, metric, suffix
-                )
-    return len(scores) // len(METRICS)
-
+def check_manifest(path, *, optional=False):
+    for row in path.read_text(encoding="utf-8").splitlines():
+        digest,name=row.split("  ",1)
+        f=ROOT/name
+        if optional and not f.exists():
+            print(f"Optional release asset absent: {name}")
+            continue
+        if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest()!=digest:
+            raise ValueError(f"Missing or changed asset {name}")
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--json',type=Path);args=ap.parse_args()
-    required=['samnet/main.py','samnet/config.py','samnet/graph.py','samnet/robustness/run_robustness.py','samnet/ablations/run_k_ablation.py','scripts/plot_gpu_cost.py','results/gpu_cost/time_memory.xlsx','DATA_SOURCES.md','REPRODUCE.md']
-    for rel in required:assert (ROOT/rel).is_file(),rel
-    cohorts={};paired=[];main_scores=[]
-    for ds,stem in DATASETS.items():
-        name=stem+'.csv.gz' if ds=='MERFISH_Lung' else stem+'_cell_type_annotation_high_confidence.csv.gz'
-        with gzip.open(ROOT/'data/annotations'/name,'rt',newline='') as f:
-            rr=csv.DictReader(f);assert 'cell_id' in rr.fieldnames and 'cell_type' in rr.fieldnames
-            ids=[r['cell_id'] for r in rr]
-        assert len(ids)==len(set(ids))==EXPECTED_N[ds],ds
-        cohorts[ds]=len(ids)
-        for tag in ['main','off25','off50']:
-            base=folds(ROOT/'results/robustness'/ds/tag/'fold_metrics_baseline.csv')
-            sam=folds(ROOT/'results/robustness'/ds/tag/'fold_metrics_sgmp_G.csv')
-            row=dict(dataset=ds,tag=tag,n_paired_folds=5)
-            for m in METRICS:
-                delta=[100*(sam[i][m]-base[i][m]) for i in range(5)]
-                row[m+'_delta_mean_pp']=statistics.fmean(delta)
-                row[m+'_positive_folds']=sum(v>0 for v in delta)
-            paired.append(row)
-            if tag=='main':
-                for model,data in [('Baseline',base),('SAMNet',sam)]:
-                    main_scores.append(dict(dataset=ds,model=model,**{m:dict(mean=statistics.fmean(r[m] for r in data.values()),std_population=statistics.pstdev(r[m] for r in data.values())) for m in METRICS}))
-    with (ROOT/'results/k_ablation/summary_k_ablation.csv').open() as f:archived=list(csv.DictReader(f))
-    assert len(archived)==9
-    for row in archived:
-        rs=folds(ROOT/'results/k_ablation'/row['dataset']/('K'+row['k'])/'fold_metrics_sgmp_G.csv')
-        for m in METRICS:
-            vals=[r[m] for r in rs.values()]
-            assert abs(statistics.fmean(vals)-float(row[m+'_mean']))<=.000051
-            assert abs(statistics.pstdev(vals)-float(row[m+'_std']))<=.000051
-    graph_baseline_folds = verify_graph_baselines()
-    report=dict(local_material_checks_passed=True,annotation_cohorts=cohorts,grid_configurations_verified=27,paired_robustness_folds=135,K_configurations_verified=9,K_folds_verified=45,table_1_monet_gatv2_folds_verified=graph_baseline_folds,main_grid_scores=main_scores,grid_effects=paired,public_release_verified=False,fresh_full_benchmark_retraining_performed=False,notes=['All checks above are local. Anonymously accessible repository and archive must be verified separately.','Core SAMNet/Baseline main-grid metrics are canonical; do not substitute legacy stat_5fold_out summary means without matching prediction versions.','Original raw matrices, historical checkpoints and complete per-method prediction versions are needed to reproduce every paper comparison from scratch.'])
-    if args.json:
-        args.json.parent.mkdir(parents=True,exist_ok=True);args.json.write_text(json.dumps(report,indent=2),encoding='utf-8')
-    print(f'Local source checks passed: 9 annotation cohorts; 135 paired robustness folds; 45 K-sensitivity folds; {graph_baseline_folds} MoNet and GATv2 folds for Table 1.')
-    print('Public release verification: pending. This command does not train models or modify result files.')
-if __name__=='__main__':main()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-assets",action="store_true")
+    args=parser.parse_args()
+    check_manifest(ROOT/"SHA256SUMS")
+    check_manifest(ROOT/"RELEASE_ASSET_SHA256SUMS",optional=not args.require_assets)
+    verify_training()
+    for filename,actual in compute().items():
+        expected=pd.read_csv(RESULTS/"benchmark"/filename)
+        cols=list(actual.columns)
+        keys=[k for k in ("dataset","fold","model","comparator","class_idx","cell_type") if k in cols]
+        pd.testing.assert_frame_equal(expected[cols].sort_values(keys).reset_index(drop=True),
+                                      actual[cols].sort_values(keys).reset_index(drop=True),
+                                      check_dtype=False,atol=1e-10,rtol=0)
+        print(f"{filename}: {len(actual)} rows agree")
+    for ds in DATASETS:
+        size=len(anchor(ds))
+        for fold in range(5):
+            ids=split(ds,fold)
+            np.testing.assert_array_equal(np.sort(np.concatenate(tuple(ids.values()))),np.arange(size))
+    path=ROOT/"release_assets/core_checkpoints.zip"
+    if path.exists():
+        with ZipFile(path) as z:
+            assert len(z.namelist())==90 and z.testzip() is None
+            for ds in DATASETS:
+                for fold in range(5):
+                    for model in ("baseline","sgmp_G"):
+                        assert z.getinfo(f"{ds}/checkpoint_{model}_fold{fold}.pth").file_size>0
+        print("90 core checkpoints are available in the release asset.")
+    b=ROOT/"analysis/boundary_events"
+    source=json.loads((b/"results/input_audit.json").read_text())
+    for ds,data in source["datasets"].items():
+        for item in data["source_inputs"]:
+            fold=item["fold"]
+            f=b/"inputs"/ds/"boundary"/f"boundary_info_fold{fold}.csv.gz"
+            assert hashlib.sha256(gzip.decompress(f.read_bytes())).hexdigest()==item["boundary_sha256"]
+    fold_scores,summary=adapted()
+    pd.testing.assert_frame_equal(fold_scores,pd.read_csv(RESULTS/"adapted_spatial_baselines/fold_metrics.csv"),check_dtype=False,atol=1e-10,rtol=0)
+    pd.testing.assert_frame_equal(summary,pd.read_csv(RESULTS/"adapted_spatial_baselines/summary.csv"),check_dtype=False,atol=1e-10,rtol=0)
+    print("70 adapted comparator folds and 14 Table S9 model-section rows agree.")
+    summary,folds=sensitivity()
+    pd.testing.assert_frame_equal(summary,pd.read_csv(RESULTS/"annotation_sensitivity/summary.csv"),check_dtype=False,atol=1e-10,rtol=0)
+    print(f"All {len(summary)} annotation-sensitivity rows agree.")
+    assert len(list((RESULTS/"displayed_tables").glob("*.csv")))==34
+    assert len(list((RESULTS/"figures").glob("*.png")))==19
+    assert len(list((RESULTS/"figures").glob("*.pdf")))==19
+    assert len(pd.read_csv(RESULTS/"benchmark/table2_strata.csv"))==280
+    assert len(pd.read_csv(RESULTS/"grid/paired_folds.csv"))==135
+    assert len(pd.read_csv(RESULTS/"k/paired_folds.csv"))==45
+    assert len(pd.read_csv(RESULTS/"ablation/fold_metrics.csv"))==175
+    print("Verified 45 complete partitions, 35 boundary files, 34 table panels and 19 figures.")
+
+if __name__=="__main__":
+    main()

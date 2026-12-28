@@ -2,13 +2,13 @@
 """
 GPU runtime / memory figure generator for the SAMNet manuscript.
 
-Input  : scST_GPU_K8.xlsx (GPU summary and per-fold measurements worksheets)
+Input  : results/gpu_cost/time_memory.xlsx (GPU summary and per-fold measurements worksheets)
 Output : GPU_cost_bars.pdf  / GPU_cost_bars.png   -- 2x2 grouped bar chart
          GPU_cost_folds.pdf / GPU_cost_folds.png  -- per-fold line chart
 
 Usage  :
     python plot_gpu_cost.py
-    python plot_gpu_cost.py --xlsx "C:/Users/19586/Desktop/scST_GPU_K8.xlsx" --out-dir ./figs
+    python plot_gpu_cost.py --xlsx "results/gpu_cost/time_memory.xlsx" --out-dir ./figs
 
 Requires: matplotlib, numpy. openpyxl is optional (falls back to the embedded
 values below, verified against the workbook on 2026-11-23). All figure text is
@@ -102,7 +102,7 @@ def load_summary(xlsx_path):
     try:
         from openpyxl import load_workbook
         wb = load_workbook(xlsx_path, data_only=True, read_only=True)
-        ws = wb["GPU 汇总"]
+        ws = wb["GPU Summary"]
         out = {}
         for r in range(6, 14):                       # rows 6-13 = 8 groups
             ds, m = ws.cell(r, 1).value, ws.cell(r, 2).value
@@ -116,7 +116,7 @@ def load_summary(xlsx_path):
         wb.close()
         if len(out) != 8:
             raise ValueError("expected 8 rows")
-        return out, "xlsx:'GPU 汇总'"
+        return out, "xlsx:'GPU Summary'"
     except Exception as e:
         print("[info] falling back to embedded summary values (%s)" % e)
         return SUMMARY_FALLBACK, "embedded fallback"
@@ -126,7 +126,7 @@ def load_folds(xlsx_path):
     try:
         from openpyxl import load_workbook
         wb = load_workbook(xlsx_path, data_only=True, read_only=True)
-        ws = wb["逐折实测"]
+        ws = wb["Fold Measurements"]
         tmp = {}
         for r in range(2, 42):                        # rows 2-41 = 40 folds
             ds, m = ws.cell(r, 1).value, ws.cell(r, 2).value
@@ -144,7 +144,7 @@ def load_folds(xlsx_path):
                           infer=[v[i][1] for i in fs])
         if len(out) != 8:
             raise ValueError("expected 8 groups")
-        return out, "xlsx:'逐折实测'"
+        return out, "xlsx:'Fold Measurements'"
     except Exception as e:
         print("[info] falling back to embedded per-fold values (%s)" % e)
         return FOLDS_FALLBACK, "embedded fallback"
@@ -248,8 +248,8 @@ def save_both(fig, stem, out_dir):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--xlsx", default=r"C:\Users\19586\Desktop\scST_GPU_K8.xlsx",
-                    help="path to scST_GPU_K8.xlsx")
+    ap.add_argument("--xlsx", default=r"results/gpu_cost/time_memory.xlsx",
+                    help="path to results/gpu_cost/time_memory.xlsx")
     ap.add_argument("--out-dir", default=os.path.dirname(os.path.abspath(__file__)),
                     help="directory for the four output files")
     args = ap.parse_args()
